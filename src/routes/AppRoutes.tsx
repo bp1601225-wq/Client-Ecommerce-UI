@@ -121,7 +121,7 @@ export function AppRoutes() {
 
   <Route
     path="/admin-wholesale-applications"
-    element={<AdminInventory />}
+    element={<AdminWholesaleApplications />}
   />
 
   

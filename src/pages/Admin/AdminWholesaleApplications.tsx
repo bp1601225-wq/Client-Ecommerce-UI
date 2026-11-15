@@ -6,11 +6,12 @@ RefreshCw,
 Users,
 LoaderCircle,
 Store,
+RotateCcw,
 } from "lucide-react";
 import { useWholeSaleStore } from "../../components/ZustandShare/WholeSaleZuts";
-import RightPanel from "../../components/Panel/RightPanel";
 import type { UserType } from "../../GlobalTypes";
 import ApplicantDetailsPanel from "./ApplicationDetailsPanel";
+import { Button } from "@mui/material";
 
 const AdminWholesaleApplications = () => {
 const { WholeSales, GetWholeSales } = useWholeSaleStore();
@@ -128,6 +129,87 @@ Refresh
 </div>
 </div>
 
+
+{/*  Filters */}
+<fieldset className="rounded-lg border border-gray-200 p-4">
+  <legend className="px-2 text-sm font-semibold text-gray-800">
+    Filter Records
+  </legend>
+
+<div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-4">
+  {/* Name Filter */}
+  <div className="lg:col-span-2">
+    <label className="mb-1 block text-xs font-medium text-gray-600">
+      Name
+    </label>
+    <input
+      type="text"
+      placeholder="Search by name, business email or phone number..."
+      className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+    />
+  </div>
+
+  {/* Status Filter */}
+  <div>
+    <label className="mb-1 block text-xs font-medium text-gray-600">
+      Status
+    </label>
+    <select className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500">
+      <option value="">All Statuses</option>
+      <option value="PENDING">Pending</option>
+      <option value="APPROVED">Approved</option>
+      <option value="REJECTED">Rejected</option>
+      <option value="SUSPENDED">Suspended</option>
+      <option value="INACTIVE">Inactive</option>
+    </select>
+  </div>
+
+  {/* Clear Button */}
+
+
+<div>
+  <Button
+    variant="contained"
+    startIcon={<RotateCcw size={15} />}
+    sx={{
+      backgroundColor: "#000",
+      color: "#F59E0B",
+      textTransform: "none",
+      fontSize: "12px",
+      fontWeight: 600,
+      borderRadius: "6px",
+      boxShadow: "none",
+      px: 2,
+      py: 1,
+      "&:hover": {
+        backgroundColor: "#F59E0B",
+        color: "#000",
+        boxShadow: "none",
+      },
+    }}
+  >
+    Clear Filters
+  </Button>
+</div>
+</div>
+
+
+
+
+
+
+</fieldset>
+
+
+
+
+
+
+
+
+
+
+
 {/* Loader */}
 {loading && (
 <div className="flex flex-col items-center justify-center gap-3 rounded-md border border-gray-100 bg-white py-16">
@@ -235,6 +317,8 @@ Refresh
 />
 </div>
 )}
+
+
 
 
 <ApplicantDetailsPanel
