@@ -8,7 +8,6 @@ import {
   ChevronRight,
   Clock3,
   CheckCircle2,
-  AlertCircle,
   Ticket,
   Mail,
   Phone,

@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
-import { RefreshCw, Package, LoaderCircle, Boxes, Tag, CalendarDays, ShoppingBag } from "lucide-react";
+import { RefreshCw, Package, LoaderCircle, } from "lucide-react";
 import { useInventoryStore } from "../../components/ZustandShare/InventoryZuts";
 // import ModalOpen from "../../components/Modal/Modal";
 import InventoryDetailsModal from "./InventoryModal";

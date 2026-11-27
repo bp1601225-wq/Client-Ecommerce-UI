@@ -14,7 +14,6 @@ import {
   Eye,
   AlertCircle,
 } from "lucide-react";
-import type { TicketType } from "../../../GlobalTypes";
 import { useTicketStore } from "../../../components/ZustandShare/TicketZuts";
 import TicketDetailsPanel from "./TicketDetails";
 

@@ -17,8 +17,8 @@ import {
 } from 'lucide-react'
 
 import logo from "../../../src/assets/logo.png"
-import { Navigate, useNavigate } from 'react-router-dom'
-import { adminAuthClient, useAdminSession,  } from '../../lib/auth-client'
+import {  useNavigate } from 'react-router-dom'
+import { adminAuthClient  } from '../../lib/auth-client'
 
 const features = [
   { icon: Package, label: 'Product Management' },

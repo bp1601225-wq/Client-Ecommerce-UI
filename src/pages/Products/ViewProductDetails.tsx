@@ -3,8 +3,6 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
-  Minus,
-  Plus,
   ShoppingBag,
   Package,
   ShieldCheck,
@@ -17,7 +15,6 @@ import { Button } from "@mui/material";
 import API, {
   handleAxiosError,
 } from "../../components/configuration/API";
-import { inputStyle } from "../../utils/utils";
 
 const API_URL = import.meta.env.VITE_API_URL;
 

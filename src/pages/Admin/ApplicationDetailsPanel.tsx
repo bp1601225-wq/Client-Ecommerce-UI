@@ -14,7 +14,6 @@ import {
   ShieldCheck,
   CheckCircle2,
   XCircle,
-  AlertCircle,
 } from "lucide-react";
 
 import { Button, TextField } from "@mui/material";

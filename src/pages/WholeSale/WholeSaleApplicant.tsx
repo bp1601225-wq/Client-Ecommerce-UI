@@ -7,7 +7,6 @@ import {
   Mail,
   Phone,
   MapPin,
-  ArrowRight,
   ShieldCheck,
   CheckCircle2,
   Building2,

@@ -7,7 +7,6 @@ import {
   Search,
   Truck,
   CheckCircle2,
-  Clock3,
   CreditCard,
   MapPin,
   CalendarDays,

@@ -2,7 +2,6 @@
 import { Button } from "@mui/material";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import {
 Mail,
 MapPin,

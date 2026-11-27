@@ -29,7 +29,6 @@ import AdminWholesaleApplications from '../pages/Admin/AdminWholesaleApplication
 import AdminCategories from '../pages/Admin/AdminCategories'
 import AdminOrders from '../pages/Admin/AdminOrders'
 import AdminWholesaleCustomers from '../pages/Admin/AdminWholesaleCustomers'
-import AdminCustomers from '../pages/Admin/AdminRetailCustomers'
 import AdminInventory from '../pages/Admin/AdminInventory'
 import AdminPayments from '../pages/Admin/AdminPayments'
 import AdminReports from '../pages/Admin/AdminReports'
@@ -38,7 +37,6 @@ import AdminSupport from '../pages/Admin/Support/AdminSupport'
 import AdminSettings from '../pages/Admin/AdminSettings'
 import AdminLogin from '../pages/Admin/Login'
 import CreateUser from '../pages/Admin/AdminCreateUser'
-import Logs from '../pages/Login/LoginLogs'
 import WholesaleApplicationSuccess from '../pages/WholeSale/ApplicationSuccess'
 import WholesaleAccessResult from '../pages/WholeSale/ReviewFromAdmins'
 import PreviewProductsDetails from '../pages/Products/ViewProductDetails'
@@ -49,7 +47,6 @@ import OrderSuccess from '../pages/Cart/OrderSuccess'
 import RetailCustomers from '../pages/Admin/AdminRetailCustomers'
 import WholesaleVerify from '../pages/WholeSale/Verify'
 import WholesaleCheckoutPage from '../pages/WholeSale/WholeSaleCheckoutPage'
-import TicketForm from '../pages/Contact/contact'
 import ContactPage from '../pages/Contact/contact'
 import TicketPortal from '../pages/Tickets/CustomerCare'
 import TrackOrder from '../pages/Cart/OrderTracking'
@@ -196,7 +193,6 @@ element={<WholesaleCheckoutPage />}
 
     <Route path="/admin-settings" element={<AdminSettings />} />
 
-    <Route path="/system-logs" element={<Logs />} />
 
     <Route path="/admin-users" element={<CreateUser />} />
 
