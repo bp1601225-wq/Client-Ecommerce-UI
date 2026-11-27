@@ -1,21 +1,218 @@
-import { useState } from 'react'
-import { Check, Truck, RotateCcw, Save } from 'lucide-react'
 
-const initialMethods = [
-  { name: 'Standard delivery', description: 'Reliable delivery for everyday orders.', fee: '6.95', time: '3–5 business days', active: true },
-  { name: 'Express delivery', description: 'Priority handling and faster arrival.', fee: '14.95', time: '1–2 business days', active: true },
-  { name: 'Free delivery', description: 'Automatically applied to qualifying orders.', fee: '0.00', time: '3–5 business days', active: true },
-]
+import { useEffect, useState } from "react";
+import {
+  Pencil,
+  Save,
+  X,
+  Truck,
+  CreditCard,
+  RotateCcw,
+} from "lucide-react";
+// import { toast } from "sonner";
+import { useDeliveryPolicyStore } from "../../components/ZustandShare/DeliveryZuts";
+import type { PolicyType } from "../../GlobalTypes";
+
+
+
+
+const defaultPolicy: PolicyType = {
+  deliveryTime: "Delivery takes 1 to 2 days.",
+  accraPayment: "Customers within Accra: Payment on delivery.",
+  outsideAccraPayment:
+    "Customers outside Accra: Payment must be made before delivery.",
+  returnCondition:
+    "We check all goods before delivery. If there is a factory fault, we will change it for you.",
+  sizePolicy:
+    "If you choose your size without our advice and it does not fit you, we will not change it.",
+};
 
 export default function AdminDeliveryReturns() {
-  const [methods, setMethods] = useState(initialMethods)
-  const [notice, setNotice] = useState(false)
-  const toggleMethod = (name: string) => setMethods(items => items.map(item => item.name === name ? { ...item, active: !item.active } : item))
-  const save = () => { setNotice(true); window.setTimeout(() => setNotice(false), 2500) }
-  return <main className="space-y-5 p-4 sm:p-6">
-    <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h1 className="text-2xl font-semibold tracking-tight text-slate-900">Delivery & returns</h1><p className="mt-1 text-sm text-slate-500">Configure shipping methods and customer return policies.</p></div><button onClick={save} className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-800"><Save size={16} /> Save changes</button></header>
-    {notice && <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Delivery and returns settings saved for this session.</p>}
-    <section className="rounded-xl border border-slate-200 bg-white"><div className="border-b border-slate-100 p-4 sm:p-5"><div className="flex items-center gap-3"><span className="rounded-lg bg-blue-50 p-2 text-blue-700"><Truck size={19} /></span><div><h2 className="font-semibold text-slate-900">Delivery methods</h2><p className="text-sm text-slate-500">Fees and estimated arrival times shown at checkout.</p></div></div></div><div className="divide-y divide-slate-100">{methods.map(method => <div key={method.name} className="grid gap-4 p-4 sm:grid-cols-[1.5fr_1fr_1fr_auto] sm:items-center sm:p-5"><div><p className="font-medium text-slate-900">{method.name}</p><p className="mt-1 text-sm text-slate-500">{method.description}</p></div><label className="text-xs text-slate-500">Delivery fee<div className="mt-1 flex items-center rounded-lg border border-slate-200 px-3"><span className="text-slate-400">$</span><input aria-label={`${method.name} delivery fee`} value={method.fee} onChange={e => setMethods(items => items.map(item => item.name === method.name ? { ...item, fee: e.target.value } : item))} className="w-full border-0 px-2 py-2 text-sm text-slate-800 outline-none" /></div></label><label className="text-xs text-slate-500">Estimated delivery<input value={method.time} onChange={e => setMethods(items => items.map(item => item.name === method.name ? { ...item, time: e.target.value } : item))} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 outline-none focus:border-blue-600" /></label><button onClick={() => toggleMethod(method.name)} aria-pressed={method.active} className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium ${method.active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>{method.active && <Check size={14} />}{method.active ? 'Enabled' : 'Disabled'}</button></div>)}</div></section>
-    <section className="rounded-xl border border-slate-200 bg-white"><div className="border-b border-slate-100 p-4 sm:p-5"><div className="flex items-center gap-3"><span className="rounded-lg bg-orange-50 p-2 text-orange-700"><RotateCcw size={19} /></span><div><h2 className="font-semibold text-slate-900">Returns & exchanges</h2><p className="text-sm text-slate-500">Policies are presented to customers before purchase.</p></div></div></div><div className="grid gap-4 p-4 sm:grid-cols-2 sm:p-5"><label className="text-sm font-medium text-slate-700">Return conditions<textarea defaultValue="Items may be returned within 30 days of delivery if unworn, unused, and in their original packaging with tags attached. Final-sale items are not eligible." rows={4} className="mt-2 w-full resize-y rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-normal leading-6 text-slate-700 outline-none focus:border-blue-600" /></label><label className="text-sm font-medium text-slate-700">Exchange policy<textarea defaultValue="Eligible items may be exchanged for another size or color within 30 days, subject to availability. Exchanges are shipped at no additional cost." rows={4} className="mt-2 w-full resize-y rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-normal leading-6 text-slate-700 outline-none focus:border-blue-600" /></label><label className="text-sm font-medium text-slate-700 sm:col-span-2">Refund policy<textarea defaultValue="Approved refunds are issued to the original payment method within 5–10 business days after the returned item has been inspected. Original shipping fees are non-refundable." rows={3} className="mt-2 w-full resize-y rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-normal leading-6 text-slate-700 outline-none focus:border-blue-600" /></label></div></section>
-  </main>
+  const {
+    Policy,
+    loading,
+    updating,
+    GetDeliveryPolicy,
+    UpdateDeliveryPolicy,
+  } = useDeliveryPolicyStore();
+
+  const [editing, setEditing] = useState(false);
+  const [policy, setPolicy] = useState<PolicyType>(defaultPolicy);
+  const [formData, setFormData] = useState<PolicyType>(defaultPolicy);
+
+  // FETCH POLICY
+  useEffect(() => {
+    GetDeliveryPolicy();
+  }, [GetDeliveryPolicy]);
+
+  // UPDATE LOCAL STATE WHEN POLICY IS FETCHED
+  useEffect(() => {
+    if (Policy) {
+      setPolicy(Policy);
+      setFormData(Policy);
+    }
+  }, [Policy]);
+
+  const handleEdit = () => {
+    setFormData(policy);
+    setEditing(true);
+  };
+
+  // SAVE POLICY
+  const handleSave = async () => {
+    try {
+
+      console.log(`form data is`, formData)
+
+      await UpdateDeliveryPolicy(formData);
+
+      setPolicy(formData);
+      setEditing(false);
+
+      // toast.success("Policy updated successfully");
+    } catch (error) {
+      console.error("Unable to update delivery policy:", error);
+    }
+  };
+
+  const handleCancel = () => {
+    setFormData(policy);
+    setEditing(false);
+  };
+
+  const updateField = (field: keyof PolicyType, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  };
+
+  const sections = [
+    {
+      title: "Delivery",
+      icon: Truck,
+      fields: [
+        { key: "deliveryTime" as const, label: "Delivery period" },
+      ],
+    },
+    {
+      title: "Payment Arrangements",
+      icon: CreditCard,
+      fields: [
+        { key: "accraPayment" as const, label: "Within Accra" },
+        { key: "outsideAccraPayment" as const, label: "Outside Accra" },
+      ],
+    },
+    {
+      title: "Returns & Exchanges",
+      icon: RotateCcw,
+      fields: [
+        { key: "returnCondition" as const, label: "Factory faults" },
+        { key: "sizePolicy" as const, label: "Size selection" },
+      ],
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#F8FAFC] p-4 md:p-6">
+      <div className="mx-auto max-w-5xl">
+
+        {/* HEADER */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-bold text-gray-900">
+              Delivery & Returns
+            </h1>
+            <p className="mt-1 text-sm text-gray-500">
+              Manage MachLuxe customer policies.
+            </p>
+          </div>
+
+          {!editing ? (
+            <button
+              onClick={handleEdit}
+              disabled={loading}
+              className="flex items-center gap-2 rounded-lg bg-[#111] px-4 py-2.5 text-sm font-semibold text-amber-400 hover:bg-amber-500 hover:text-black disabled:opacity-50"
+            >
+              <Pencil size={15} />
+              Edit Policy
+            </button>
+          ) : (
+            <div className="flex gap-2">
+              <button
+                onClick={handleCancel}
+                disabled={updating}
+                className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-600 hover:bg-gray-50"
+              >
+                <X size={15} />
+                Cancel
+              </button>
+
+              <button
+                onClick={handleSave}
+                disabled={updating}
+                className="flex items-center gap-2 rounded-lg bg-[#111] px-4 py-2 text-sm font-semibold text-amber-400 hover:bg-amber-500 hover:text-black disabled:opacity-50"
+              >
+                <Save size={15} />
+                {updating ? "Saving..." : "Save Changes"}
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* LOADING */}
+        {loading ? (
+          <p className="py-8 text-center text-sm text-gray-500">
+            Loading delivery policy...
+          </p>
+        ) : (
+          <div className="divide-y divide-gray-200 border-y border-gray-200 bg-white">
+            {sections.map((section) => {
+              const Icon = section.icon;
+
+              return (
+                <section key={section.title} className="p-4 md:p-5">
+                  <div className="mb-4 flex items-center gap-2">
+                    <Icon size={18} className="text-amber-600" />
+                    <h2 className="text-sm font-bold text-gray-900">
+                      {section.title}
+                    </h2>
+                  </div>
+
+                  <div className="space-y-4 pl-1 md:pl-7">
+                    {section.fields.map((field) => (
+                      <div key={field.key}>
+                        <label className="mb-1.5 block text-xs font-semibold text-gray-500">
+                          {field.label}
+                        </label>
+
+                        {editing ? (
+                          <textarea
+                            rows={2}
+                            value={formData[field.key]}
+                            onChange={(e) =>
+                              updateField(field.key, e.target.value)
+                            }
+                            className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm text-gray-700 outline-none focus:border-amber-500"
+                          />
+                        ) : (
+                          <p className="text-sm leading-6 text-gray-700">
+                            {policy[field.key]}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        )}
+
+        <p className="mt-4 text-xs text-gray-400">
+          Changes to this policy should be reflected on the customer-facing
+          Delivery & Returns page.
+        </p>
+      </div>
+    </div>
+  );
 }

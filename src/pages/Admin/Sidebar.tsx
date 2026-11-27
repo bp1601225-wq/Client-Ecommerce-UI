@@ -83,7 +83,7 @@ icon: Truck,
 {
 title: 'CUSTOMERS & FINANCE',
 items: [
-{ name: 'Retail Customers', path: '/admin-customers', icon: UserRound },
+{ name: 'Retail Customers', path: '/retail-customers', icon: UserRound },
 { name: 'Payments', path: '/admin-payments', icon: CreditCard },
 {
 name: 'Reports & Analytics',

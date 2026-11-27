@@ -5,7 +5,13 @@ export const NavItems = [
   { name: 'Shop', path: '/products' },
   { name: 'whole sale', path: '/whole-sale' },
   { name: 'About Us', path: '/about' },
+  { name: 'Customer care', path: '/support-tickets' },
   { name: 'Contact', path: '/contact' },
+  { name: 'Track Order', path: '/order-tracking' },
+  { name: 'Policy and Returns', path: '/delivery-policy' },
+
+
+
 ]
 
 // Whole sale menu items
@@ -14,10 +20,11 @@ export const menuItems = [
   { name: 'Home', path: '/' },
   { name: 'Dashboard', path: '/whole-sale-dashboard' },
   { name: 'Shop Wholesale', path: '/whole-sale-products' },
-  { name: 'My Cart', path: '/whole-sale-cart' },
+{ name: 'My Cart', path: '/whole-sale-cart' },
   { name: 'My Orders', path: '/whole-sale-orders' },
   { name: 'Business Profile', path: '/whole-sale-profile' },
-  { name: 'Support', path: '/whole-sale-support' },
+  { name: 'Support', path: '/support-tickets' },
+
 ]
 
 

@@ -17,8 +17,9 @@ import {
 } from 'lucide-react'
 
 import logo from "../../../src/assets/logo.png"
-import { useAuthStore } from '../../components/ZustandShare/AuthZuts'
-import { useNavigate, useNavigation } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
+import { adminAuthClient, useAdminSession,  } from '../../lib/auth-client'
+
 const features = [
   { icon: Package, label: 'Product Management' },
   { icon: ShoppingCart, label: 'Order Management' },
@@ -43,34 +44,48 @@ const itemVariants = {
 }
 
 
+// ispendng
+
+
 
 export default function AdminLogin() {
   const [showPassword, setShowPassword] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [rememberMe, setRememberMe] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
 
-  const {Login} = useAuthStore()
   const navigate = useNavigate()
 
-  //  Function to login
- async function Authenticate(){
+
+  // Admin login using Better Auth
+  async function Authenticate(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+
     try {
-setLoading(true)
+      setLoading(true)
+      setErrorMessage('')
 
+      const { error } = await adminAuthClient.signIn.email({
+        email: email.trim(),
+        password,
+      })
 
- const success = await Login(email, password)
- if (success) {
-      navigate("/admin-dashboard");
-    }
-    } catch (error){
-      //  store handles error
+      if (error) {
+        setErrorMessage(error.message || 'Invalid email or password.')
+        return
+      }
+
+      // Login successful
+      navigate('/admin-dashboard')
+
+    } catch (error) {
+      console.error('Admin login error:', error)
+      setErrorMessage('Unable to sign in. Please try again.')
     } finally {
-setLoading(false)
+      setLoading(false)
     }
   }
-
 
   return (
     <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2 overflow-hidden">
@@ -78,28 +93,15 @@ setLoading(false)
       {/* LEFT PANEL */}
       <section className="relative bg-[#090909] min-h-[440px] lg:min-h-screen px-6 py-6 sm:px-9 lg:px-11 flex flex-col justify-between overflow-hidden">
 
-        {/* Animated background */}
         <motion.div
-          animate={{
-            x: [0, 25, 0],
-            y: [0, 20, 0],
-            scale: [1, 1.1, 1],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
+          animate={{ x: [0, 25, 0], y: [0, 20, 0], scale: [1, 1.1, 1] }}
+          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute -top-36 -left-32 w-96 h-96 rounded-full bg-[#fd7e02]/10 blur-[100px] pointer-events-none"
         />
 
         <motion.div
           animate={{ x: [0, -20, 0], y: [0, -25, 0] }}
-          transition={{
-            duration: 14,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
+          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute -bottom-32 right-0 w-80 h-80 rounded-full bg-[#fd7e02]/5 blur-[100px] pointer-events-none"
         />
 
@@ -110,19 +112,6 @@ setLoading(false)
         />
 
         <div className="relative z-10">
-
-          {/* Brand */}
-          <motion.div
-            initial={{ opacity: 0, x: -15 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center justify-center gap-2.5"
-          >
-
-           
-          </motion.div>
-
-          {/* Description */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
@@ -146,15 +135,15 @@ setLoading(false)
               </span>
             </motion.h2>
 
-<motion.p
-  variants={itemVariants}
-  className="text-zinc-400 text-sm leading-6 mt-4 max-w-md"
->
-  Your dedicated MachLuxe administration space. Manage
-  your products, track sales, oversee orders and keep
-  your business organised, all in one place.
-</motion.p>
-            {/* Features */}
+            <motion.p
+              variants={itemVariants}
+              className="text-zinc-400 text-sm leading-6 mt-4 max-w-md"
+            >
+              Your dedicated MachLuxe administration space. Manage
+              your products, track sales, oversee orders and keep
+              your business organised, all in one place.
+            </motion.p>
+
             <motion.div
               variants={containerVariants}
               className="grid grid-cols-2 gap-x-4 gap-y-4 mt-8 max-w-md"
@@ -177,7 +166,6 @@ setLoading(false)
               ))}
             </motion.div>
 
-            {/* Business highlight */}
             <motion.div
               variants={itemVariants}
               className="mt-9 flex items-center gap-3 border-l-2 border-[#fd7e02] pl-3"
@@ -196,7 +184,6 @@ setLoading(false)
           </motion.div>
         </div>
 
-        {/* Footer */}
         <div className="relative z-10 mt-10 border-t border-white/10 pt-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ShieldCheck size={16} className="text-[#fd7e02]" />
@@ -220,37 +207,18 @@ setLoading(false)
           transition={{ duration: 0.55, ease: 'easeOut' }}
           className="w-full max-w-sm"
         >
-
-          {/* Heading */}
           <div className="mb-7">
-
-            {/* <div className="w-10 h-10 rounded-lg bg-orange-50 flex items-center justify-center mb-5">
-              
-              
-              <LockKeyhole size={19} className="text-[#fd7e02]" />
-            </div> */}
-            <div className='flex items-center justify-center'>
-
-
-<img src={logo} width={120} className='animate-bounce'/>
+            <div className="flex items-center justify-center">
+              <img src={logo} width={120} className="animate-bounce" />
             </div>
-
-     
 
             <h2 className="text-[#171717] text-2xl sm:text-3xl font-bold tracking-tight">
               Welcome back
             </h2>
-
-            {/* <p className="text-gray-500 text-xs sm:text-sm mt-2">
-              Sign in to manage your MachLuxe store.
-            </p> */}
           </div>
 
-          {/* Login Form */}
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="space-y-4"
-          >
+          {/* LOGIN FORM */}
+          <form onSubmit={Authenticate} className="space-y-4">
 
             {/* Email */}
             <div>
@@ -277,18 +245,9 @@ setLoading(false)
 
             {/* Password */}
             <div>
-              <div className="flex justify-between items-center mb-1.5">
-                <label className="text-gray-700 text-xs font-semibold">
-                  Password
-                </label>
-
-                <button
-                  type="button"
-                  className="text-[#fd7e02] text-[11px] font-semibold hover:text-orange-700"
-                >
-                  Forgot password?
-                </button>
-              </div>
+              <label className="block text-gray-700 text-xs font-semibold mb-1.5">
+                Password
+              </label>
 
               <div className="relative">
                 <LockKeyhole
@@ -315,23 +274,17 @@ setLoading(false)
               </div>
             </div>
 
-            {/* Remember me */}
-            <label className="flex items-center gap-2 text-gray-600 text-xs cursor-pointer pt-1">
-              <input
-                type="checkbox"
-                checked={rememberMe}
-
-                onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-3.5 h-3.5 accent-[#fd7e02]"
-              />
-              Remember me
-            </label>
+            {/* Error message */}
+            {errorMessage && (
+              <p className="text-red-600 text-xs" role="alert">
+                {errorMessage}
+              </p>
+            )}
 
             {/* Submit */}
             <Button
-      onClick={Authenticate}
-      disabled={!email || !password}
-// type="submit"
+              type="submit"
+              disabled={!email || !password || loading}
               variant="contained"
               fullWidth
               endIcon={<ArrowRight size={16} />}
@@ -351,13 +304,11 @@ setLoading(false)
                 },
               }}
             >
-              {loading ? "Authenticating ...": "Sign In to Dashboard" }
-        
+              {loading ? 'Authenticating...' : 'Sign In to Dashboard'}
             </Button>
 
           </form>
 
-          {/* Security notice */}
           <div className="mt-6 pt-4 border-t border-gray-100 flex items-start gap-2.5">
             <ShieldCheck size={17} className="text-[#fd7e02] shrink-0" />
 
@@ -367,7 +318,6 @@ setLoading(false)
             </p>
           </div>
 
-          {/* Footer */}
           <p className="text-gray-400 text-[10px] mt-8">
             © {new Date().getFullYear()} MachLuxe. All rights reserved.
           </p>

@@ -57,7 +57,7 @@
     }}
   >
     Clear Filters
-  </Button>
+</Button>
 </div>
 </div>
 

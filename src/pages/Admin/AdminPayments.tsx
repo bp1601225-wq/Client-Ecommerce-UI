@@ -1,20 +1,260 @@
-import { useMemo, useState } from 'react'
-import { Search } from 'lucide-react'
 
-const transactions = [
-  { reference: 'PAY-7G2K9L', order: 'ML-2048', customer: 'Olivia Bennett', method: 'Visa ···· 4821', amount: 428, date: 'Nov 10, 2026 · 10:42 AM', status: 'Succeeded' },
-  { reference: 'PAY-5M8P1Q', order: 'ML-2047', customer: 'Northstar Boutique', method: 'Bank transfer', amount: 2840, date: 'Nov 10, 2026 · 09:16 AM', status: 'Succeeded' },
-  { reference: 'PAY-2R6T4W', order: 'ML-2046', customer: 'James Carter', method: 'Mastercard ···· 1108', amount: 186.5, date: 'Nov 09, 2026 · 04:38 PM', status: 'Refunded' },
-  { reference: 'PAY-9D3A7C', order: 'ML-2045', customer: 'The Edit Collective', method: 'Bank transfer', amount: 1960, date: 'Nov 09, 2026 · 01:05 PM', status: 'Pending' },
-]
+import { useEffect, useState } from "react";
+import type { GridColDef } from "@mui/x-data-grid";
+import { Chip } from "@mui/material";
 
-export default function AdminPayments() {
-  const [query, setQuery] = useState('')
-  const [filter, setFilter] = useState('All payments')
-  const filtered = useMemo(() => transactions.filter(t => `${t.reference} ${t.order} ${t.customer}`.toLowerCase().includes(query.toLowerCase()) && (filter === 'All payments' || t.status === filter)), [query, filter])
-  return <main className="space-y-5 p-4 sm:p-6">
-    <header><h1 className="text-2xl font-semibold tracking-tight text-slate-900">Payments</h1><p className="mt-1 text-sm text-slate-500">Track transactions, payment methods, and settlement status.</p></header>
-    <section className="grid gap-3 sm:grid-cols-3">{[['Gross volume', '$48,294'], ['Successful payments', '1,248'], ['Refunds this month', '$1,240']].map(([label, value]) => <article key={label} className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-sm text-slate-500">{label}</p><p className="mt-2 text-2xl font-semibold text-slate-900">{value}</p></article>)}</section>
-    <section className="overflow-hidden rounded-xl border border-slate-200 bg-white"><div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="font-semibold text-slate-900">Transactions</h2><p className="mt-1 text-sm text-slate-500">Recent payment activity</p></div><div className="flex flex-col gap-2 sm:flex-row"><label className="relative"><Search className="absolute left-3 top-2.5 text-slate-400" size={16} /><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search reference, order, customer" className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-blue-600 sm:w-64" /></label><select value={filter} onChange={e => setFilter(e.target.value)} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600"><option>All payments</option><option>Succeeded</option><option>Pending</option><option>Refunded</option></select></div></div><div className="overflow-x-auto"><table className="w-full min-w-[950px] text-left text-sm"><thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr>{['Transaction reference', 'Order number', 'Customer', 'Payment method', 'Amount', 'Payment date', 'Status'].map(h => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}</tr></thead><tbody className="divide-y divide-slate-100">{filtered.map(t => <tr key={t.reference} className="hover:bg-slate-50"><td className="px-4 py-3.5 font-medium text-slate-800">{t.reference}</td><td className="px-4 py-3.5 text-blue-700">{t.order}</td><td className="px-4 py-3.5 text-slate-700">{t.customer}</td><td className="px-4 py-3.5 text-slate-600">{t.method}</td><td className="px-4 py-3.5 font-medium text-slate-900">${t.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td><td className="px-4 py-3.5 text-slate-500">{t.date}</td><td className="px-4 py-3.5"><span className={`rounded-full px-2.5 py-1 text-xs font-medium ${t.status === 'Succeeded' ? 'bg-emerald-50 text-emerald-700' : t.status === 'Refunded' ? 'bg-slate-100 text-slate-700' : 'bg-orange-50 text-orange-700'}`}>{t.status}</span></td></tr>)}</tbody></table>{filtered.length === 0 && <div className="p-10 text-center"><p className="font-medium text-slate-800">No transactions found</p><p className="mt-1 text-sm text-slate-500">Try another search or payment status.</p></div>}</div><div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-xs text-slate-500"><span>Showing {filtered.length} of 1,248 transactions</span><div className="flex gap-2"><button disabled className="rounded-md border border-slate-200 px-3 py-1.5 disabled:opacity-50">Previous</button><button className="rounded-md border border-slate-200 px-3 py-1.5 hover:bg-slate-50">Next</button></div></div></section>
-  </main>
+import DataTable from "../../utils/DataGridTable";
+import API from "../../components/configuration/API";
+import logo from "../../../src/assets/logo.png";
+
+function AdminPayments() {
+  const [payments, setPayments] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Fetch payments
+  const FetchPayments = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const response = await API.get("/machluxe-payments");
+
+      setPayments(response.data.data || []);
+    } catch (error: any) {
+      console.error("PAYMENTS ERROR:", error);
+
+      setError(
+        error.response?.data?.message || "Unable to fetch payments"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    FetchPayments();
+  }, []);
+
+  // Format currency
+  const FormatAmount = (amount: string | number) => {
+    return new Intl.NumberFormat("en-GH", {
+      style: "currency",
+      currency: "GHS",
+    }).format(Number(amount));
+  };
+
+  // Format date
+  const FormatDate = (date: string) => {
+    return new Date(date).toLocaleDateString("en-GH", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
+  // Payment status styling
+  const PaymentStatus = (status: string) => {
+    const styles: Record<string, string> = {
+      PAID: "success",
+      PENDING: "warning",
+      FAILED: "error",
+      REFUNDED: "default",
+    };
+
+    return (
+      <Chip
+        label={status}
+        color={styles[status] as any || "default"}
+        size="small"
+        sx={{
+          fontSize: "11px",
+          fontWeight: 600,
+          borderRadius: "6px",
+        }}
+      />
+    );
+  };
+
+  // Table columns
+  const columns: GridColDef[] = [
+    {
+      field: "paymentReference",
+      headerName: "Payment Ref.",
+      flex: 1,
+      minWidth: 140,
+      valueGetter: (_value, row) =>
+        row.paymentReference || "N/A",
+    },
+    {
+      field: "orderNumber",
+      headerName: "Order Number",
+      flex: 1,
+      minWidth: 160,
+    },
+    {
+      field: "customerName",
+      headerName: "Customer",
+      flex: 1,
+      minWidth: 160,
+    },
+    {
+      field: "customerPhone",
+      headerName: "Phone",
+      flex: 1,
+      minWidth: 130,
+    },
+    {
+      field: "paymentMethod",
+      headerName: "Method",
+      flex: 1,
+      minWidth: 150,
+      valueGetter: (_value, row) =>
+        row.paymentMethod === "CASH_ON_DELIVERY"
+          ? "Cash on Delivery"
+          : "Online Payment",
+    },
+    {
+      field: "amount",
+      headerName: "Amount",
+      flex: 1,
+      minWidth: 130,
+      valueFormatter: (value) => FormatAmount(value),
+    },
+    {
+      field: "paymentStatus",
+      headerName: "Payment Status",
+      flex: 1,
+      minWidth: 140,
+      renderCell: (params) =>
+        PaymentStatus(params.value),
+    },
+    {
+      field: "orderStatus",
+      headerName: "Order Status",
+      flex: 1,
+      minWidth: 130,
+      valueGetter: (_value, row) =>
+        row.orderStatus?.replaceAll("_", " ") || "N/A",
+    },
+    {
+      field: "createdAt",
+      headerName: "Date",
+      flex: 1,
+      minWidth: 130,
+      valueFormatter: (value) =>
+        FormatDate(value),
+    },
+  ];
+
+  // Prepare rows for DataTable
+  const rows = payments.map((payment) => ({
+    id: payment.id,
+    paymentReference: payment.paymentReference,
+    orderNumber: payment.order?.orderNumber || "N/A",
+    customerName: payment.order?.customerName || "N/A",
+    customerPhone: payment.order?.customerPhone || "N/A",
+    paymentMethod: payment.paymentMethod,
+    amount: payment.amount,
+    paymentStatus: payment.paymentStatus,
+    orderStatus: payment.order?.orderStatus,
+    createdAt: payment.createdAt,
+  }));
+
+  return (
+    <div className="w-full space-y-5">
+
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-lg font-bold text-gray-900">
+            Payments
+          </h2>
+          <p className="text-xs text-gray-500">
+            View and manage customer payments
+          </p>
+        </div>
+
+        <button
+          onClick={FetchPayments}
+          disabled={loading}
+          className="rounded-md bg-[#14213D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-50"
+        >
+          Refresh
+        </button>
+      </div>
+
+      {/* Summary */}
+      {!loading && !error && (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="rounded-lg border border-gray-200 bg-white p-4">
+            <p className="text-xs text-gray-500">
+              Total Payments
+            </p>
+            <h3 className="mt-1 text-xl font-bold text-gray-900">
+              {payments.length}
+            </h3>
+          </div>
+
+          <div className="rounded-lg border border-gray-200 bg-white p-4">
+            <p className="text-xs text-gray-500">
+              Successful Payments
+            </p>
+            <h3 className="mt-1 text-xl font-bold text-green-600">
+              {payments.filter(
+                (payment) => payment.paymentStatus === "PAID"
+              ).length}
+            </h3>
+          </div>
+
+          <div className="rounded-lg border border-gray-200 bg-white p-4">
+            <p className="text-xs text-gray-500">
+              Pending Payments
+            </p>
+            <h3 className="mt-1 text-xl font-bold text-amber-600">
+              {payments.filter(
+                (payment) => payment.paymentStatus === "PENDING"
+              ).length}
+            </h3>
+          </div>
+        </div>
+      )}
+
+      {/* Loading */}
+      {loading ? (
+        <div className="flex min-h-[300px] flex-col items-center justify-center gap-3">
+          <img
+            src={logo}
+            alt="MachLuxe"
+            className="h-14 w-14 animate-pulse object-contain"
+          />
+          <p className="text-xs font-medium text-gray-500">
+            Loading payments...
+          </p>
+        </div>
+      ) : error ? (
+        <div className="rounded-lg border border-red-100 bg-red-50 p-5 text-center">
+          <p className="text-sm font-medium text-red-600">
+            {error}
+          </p>
+          <button
+            onClick={FetchPayments}
+            className="mt-3 text-xs font-semibold text-red-700 underline"
+          >
+            Try again
+          </button>
+        </div>
+      ) : (
+        <div className="rounded-lg border border-gray-100 bg-white p-3">
+          <DataTable
+            rows={rows}
+            columns={columns}
+            loading={loading}
+          />
+        </div>
+      )}
+    </div>
+  );
 }
+
+export default AdminPayments;

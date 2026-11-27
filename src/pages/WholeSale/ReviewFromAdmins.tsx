@@ -4,12 +4,11 @@ import { motion } from "framer-motion";
 import logo from "../../../src/assets/logo.png";
 
 import {
-  CheckCircle2,
+  Mail,
   Clock,
   XCircle,
   Ban,
   AlertCircle,
-  ArrowRight,
   Home,
   Headset,
   ShieldCheck,
@@ -26,23 +25,28 @@ const WholesaleAccessResult = () => {
   const location = useLocation();
   const result = location.state as AccessResult | null;
 
+
+
   if (!result) {
-    return <Navigate to="/whole-sale" replace />;
+    return
+    <Navigate to="/whole-sale" replace />;
   }
 
   const status = result.accountStatus?.toUpperCase();
-  const approved = status === "APPROVED";
+  const approved = status === "APPROVED" && result.success === true;
 
   const statusConfig = {
+    
     APPROVED: {
-      title: "You're approved!",
+      title: "Check your email!",
       message:
-        "Your wholesale account has been approved. You can now proceed to explore exclusive wholesale products and pricing.",
-      icon: CheckCircle2,
+        "Your wholesale account has been approved. We've sent a secure login link to your registered email address. Please open your inbox and click the link to access your account.",
+      icon: Mail,
       color: "text-amber-500",
       background: "bg-amber-500/10",
-      label: "Account Approved",
+      label: "Login Link Sent",
     },
+
     PENDING: {
       title: "Application under review",
       message:
@@ -52,6 +56,7 @@ const WholesaleAccessResult = () => {
       background: "bg-amber-500/10",
       label: "Pending Review",
     },
+
     REJECTED: {
       title: "Application not approved",
       message:
@@ -61,6 +66,7 @@ const WholesaleAccessResult = () => {
       background: "bg-red-500/10",
       label: "Not Approved",
     },
+
     SUSPENDED: {
       title: "Account suspended",
       message:
@@ -70,6 +76,7 @@ const WholesaleAccessResult = () => {
       background: "bg-orange-500/10",
       label: "Suspended",
     },
+
     INACTIVE: {
       title: "Account unavailable",
       message:
@@ -89,14 +96,12 @@ const WholesaleAccessResult = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-10">
-
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
         className="w-full max-w-md bg-white rounded-xl overflow-hidden shadow-2xl"
       >
-
         {/* Top Header */}
         <div className="bg-[#111111] px-6 py-5 flex items-center justify-center border-b border-white/10">
           <img
@@ -147,18 +152,28 @@ const WholesaleAccessResult = () => {
             </p>
           </div>
 
+          {/* Approved Email Instructions */}
+          {approved && (
+            <div className="mt-5 bg-[#FFF7EF] border border-orange-100 rounded-lg p-4 text-left">
+              <p className="text-sm font-semibold text-[#111111]">
+                Login link sent to your email
+              </p>
+
+              <p className="text-xs text-gray-600 leading-5 mt-2">
+                Please check your inbox or spam folder and click the login
+                link to access your wholesale account.
+              </p>
+
+              <p className="text-xs text-gray-500 mt-2">
+                This link expires in 10 minutes and can only be used once.
+              </p>
+            </div>
+          )}
+
           {/* Actions */}
           <div className="mt-6 space-y-3">
 
-            {approved ? (
-              <Link
-                to="/whole-sale-dashboard"
-                className="w-full bg-[#111111] text-white rounded-lg py-3 px-5 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#fd7e02] hover:text-black transition-colors"
-              >
-                Visit Wholesale Portal
-                <ArrowRight size={17} />
-              </Link>
-            ) : (
+            {!approved && (
               <Link
                 to="/contact"
                 className="w-full bg-[#111111] text-white rounded-lg py-3 px-5 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#fd7e02] hover:text-black transition-colors"
@@ -177,7 +192,6 @@ const WholesaleAccessResult = () => {
             </Link>
 
           </div>
-
         </div>
 
         {/* Footer */}

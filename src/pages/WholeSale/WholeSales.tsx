@@ -8,8 +8,9 @@ import {
   ShieldCheck,
   CheckCircle2,
 } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useWholeSaleStore } from '../../components/ZustandShare/WholeSaleZuts'
+import { authClient } from '../../lib/auth-client'
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -31,9 +32,10 @@ const itemVariants = {
 }
 
 
-export default function WholesaleAccess(onSuccess:{}) {
+export default function WholesaleAccess() {
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
+  const { data: session, isPending } = authClient.useSession()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -57,7 +59,17 @@ export default function WholesaleAccess(onSuccess:{}) {
 
 const {AccessWholeSaleAccount} = useWholeSaleStore()
 
+  if (isPending) {
+    return (
+      <div className="flex min-h-screen items-center justify-center text-sm text-gray-600" role="status">
+        Checking wholesale session...
+      </div>
+    )
+  }
 
+  if (session?.user) {
+    return <Navigate to="/whole-sale-dashboard" replace />
+  }
 
   return (
     <motion.div
@@ -238,6 +250,7 @@ const {AccessWholeSaleAccount} = useWholeSaleStore()
             </motion.div>
 
           <motion.button
+          
   onClick={async (e) => {
     e.preventDefault();
 
@@ -266,16 +279,16 @@ const {AccessWholeSaleAccount} = useWholeSaleStore()
     backgroundColor: "#fd7e02",
     color: "#111111",
   }}
-  whileTap={{ scale: 0.97 }}
+  whileTap={{ scale: 0.97 }}  
   disabled={loading || !email.trim()}
-  type="button"
+  type="button" 
   className="w-full bg-[#111111] text-white font-bold py-4 rounded-xl flex items-center justify-center gap-3 transition-colors disabled:opacity-60"
 >
   {loading ? "Verifying..." : "Continue to Wholesale"}
 
   {!loading && <ArrowRight size={19} />}
 </motion.button>
-
+  
 
           </motion.form>
 

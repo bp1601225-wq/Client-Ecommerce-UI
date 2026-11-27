@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   Bell,
   ChevronDown,
@@ -9,13 +10,42 @@ import {
   UserRound,
 } from 'lucide-react'
 
+import { adminAuthClient } from '../../lib/auth-client'
+
 interface AdminHeaderProps {
   onMenuClick?: () => void
-  onLogout?: () => void
 }
 
-function AdminHeader({ onMenuClick, onLogout }: AdminHeaderProps) {
+function AdminHeader({ onMenuClick }: AdminHeaderProps) {
   const [profileOpen, setProfileOpen] = useState(false)
+  const [loggingOut, setLoggingOut] = useState(false)
+
+  const navigate = useNavigate()
+
+  const handleLogout = async () => {
+    if (loggingOut) return
+
+    try {
+      setLoggingOut(true)
+
+      const { error } = await adminAuthClient.signOut()
+
+      if (error) {
+        console.error('Admin logout failed:', error)
+        return
+      }
+
+      setProfileOpen(false)
+
+      // Redirect to admin login after successful logout
+      navigate('/login', { replace: true })
+
+    } catch (error) {
+      console.error('Admin logout failed:', error)
+    } finally {
+      setLoggingOut(false)
+    }
+  }
 
   return (
     <header className="sticky top-0 z-40 flex h-[64px] w-full shrink-0 items-center justify-between border-b border-amber-900/40 bg-black px-3 sm:px-4 lg:px-5">
@@ -45,7 +75,6 @@ function AdminHeader({ onMenuClick, onLogout }: AdminHeaderProps) {
         {/* Notification */}
         <button className="relative flex h-9 w-9 items-center justify-center rounded-lg text-[#FD7E02] transition hover:bg-[#FD7E02]/10 hover:text-[#FFD700]">
           <Bell size={19} />
-
           <span className="absolute right-2 top-2 h-2 w-2 rounded-full border-2 border-black bg-[#FFD700]" />
         </button>
 
@@ -105,11 +134,12 @@ function AdminHeader({ onMenuClick, onLogout }: AdminHeaderProps) {
                 <div className="my-1 border-t border-amber-900/40" />
 
                 <button
-                  onClick={onLogout}
-                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-semibold text-[#FD7E02] transition hover:bg-red-500/10 hover:text-red-400"
+                  onClick={handleLogout}
+                  disabled={loggingOut}
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-semibold text-[#FD7E02] transition hover:bg-red-500/10 hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <LogOut size={16} />
-                  Sign Out
+                  {loggingOut ? 'Signing out...' : 'Sign Out'}
                 </button>
               </div>
             </div>

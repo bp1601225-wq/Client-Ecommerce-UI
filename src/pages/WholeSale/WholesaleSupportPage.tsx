@@ -89,7 +89,7 @@ export default function WholesaleSupportPage() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.35 }}
-      className="min-h-screen bg-[#F8F8F7] text-[#171717]">
+      className="min-h-screen  text-[#171717]">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
