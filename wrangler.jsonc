@@ -1,11 +1,13 @@
+
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "react-vite-scaffold",
-  "compatibility_date": "2026-11-23",
+  "name": "machluxe",
+  "compatibility_date": "2026-11-27",
   "observability": {
     "enabled": true
   },
   "assets": {
+    "directory": "./dist",
     "not_found_handling": "single-page-application"
   }
 }
