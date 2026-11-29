@@ -47,3 +47,6 @@ export const inputStyle =
 
 export const labelStyle =
   "mb-0.5 block text-[10px] font-medium text-gray-600";
+
+
+  

@@ -7,6 +7,8 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import Logo from "../assets/logo.png"
+
 
 const values = [
   {
@@ -33,7 +35,7 @@ const values = [
 
 function AboutPage() {
   return (
-    <main className="bg-white">
+    <main className="">
 
       {/* Hero */}
       <section className="bg-[#fafafa]">
@@ -82,10 +84,10 @@ function AboutPage() {
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8 }}
-            className="relative"
+            className="relative animate-pulse"
           >
             <img
-              src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1200"
+              src={Logo}
               alt="A beautifully arranged modern shopping space"
               className="h-[350px] w-full rounded-2xl object-cover md:h-[470px]"
             />

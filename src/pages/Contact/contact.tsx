@@ -65,7 +65,7 @@ reset();
 };
 
 return (
-<section className="relative overflow-hidden bg-[#fafafa] px-5 py-16 md:px-10 md:py-24">
+<section className="relative overflow-hidden  px-5 py-16 md:px-10 md:py-24">
 {/* Background decorations */}
 <div className="absolute -right-32 top-0 h-96 w-96 rounded-full bg-orange-100/60 blur-3xl" />
 <div className="absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-slate-200/50 blur-3xl" />

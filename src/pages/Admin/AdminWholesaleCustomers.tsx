@@ -255,6 +255,8 @@ const AdminWholesaleCustomers = () => {
           })}
         </div>
 
+        
+
         <motion.section
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -276,6 +278,8 @@ const AdminWholesaleCustomers = () => {
             </span>
           </div>
 
+          
+
           {error && (
             <div className="m-4 flex items-center gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-600">
               <AlertCircle size={17} />
@@ -294,6 +298,8 @@ const AdminWholesaleCustomers = () => {
               rowHeight={48}
               columnHeaderHeight={43}
               pageSizeOptions={[5, 10, 25]}
+              showToolbar
+
               initialState={{
                 pagination: {
                   paginationModel: {

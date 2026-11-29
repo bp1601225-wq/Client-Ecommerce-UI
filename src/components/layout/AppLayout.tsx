@@ -15,31 +15,34 @@ function AppLayout() {
       <main className="relative z-10 min-h-[70vh] bg-transparent pt-16 sm:pt-20">
 
         {/* Background Bubbles */}
-        <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+       
+{/* Background Bubbles */}
+<div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
 
-          {/* Large amber bubble */}
-          <div className="absolute -left-32 top-40 h-48 w-48 rounded-full bg-[#fd7e02]/15 blur-2xl sm:h-80 sm:w-80 sm:bg-[#fd7e02]/20" />
+  {/* Large amber bubble */}
+  <div className="absolute -left-24 top-32 h-72 w-72 rounded-full bg-[#fd7e02]/15 sm:h-96 sm:w-96" />
 
-          {/* Black bubble */}
-          <div className="absolute -right-28 top-32 h-44 w-44 rounded-full bg-black/[0.05] blur-2xl sm:h-72 sm:w-72 sm:bg-black/[0.08]" />
+  {/* Black bubble */}
+  <div className="absolute -right-24 top-40 h-64 w-64 rounded-full bg-black/[0.07] sm:h-80 sm:w-80" />
 
-          {/* Small amber bubble */}
-          <div className="absolute right-[12%] top-[55%] h-20 w-20 rounded-full bg-[#fd7e02]/10 blur-xl sm:right-[18%] sm:h-32 sm:w-32 sm:bg-[#fd7e02]/15" />
+  {/* Small amber bubble */}
+  <div className="absolute right-[10%] top-[50%] h-40 w-40 rounded-full bg-[#fd7e02]/15 sm:h-52 sm:w-52" />
 
-          {/* Large black bubble */}
-          <div className="absolute -left-24 bottom-10 h-40 w-40 rounded-full bg-black/[0.04] blur-2xl sm:h-64 sm:w-64 sm:bg-black/[0.06]" />
+  {/* Large black bubble */}
+  <div className="absolute -left-20 bottom-10 h-64 w-64 rounded-full bg-black/[0.06] sm:h-80 sm:w-80" />
 
-          {/* Amber bubble */}
-          <div className="absolute -right-24 bottom-[-60px] h-48 w-48 rounded-full bg-[#fd7e02]/15 blur-2xl sm:h-80 sm:w-80 sm:bg-[#fd7e02]/20" />
+  {/* Bottom amber bubble */}
+  <div className="absolute -right-24 bottom-[-40px] h-72 w-72 rounded-full bg-[#fd7e02]/20 sm:h-96 sm:w-96" />
 
-          {/* Decorative bubbles - hidden on small screens */}
-          <div className="absolute left-[25%] top-[30%] hidden h-7 w-7 rounded-full bg-[#fd7e02]/30 sm:block" />
+  {/* Small decorative circles */}
+  <div className="absolute left-[25%] top-[30%] h-8 w-8 rounded-full bg-[#fd7e02]/35" />
 
-          <div className="absolute right-[35%] top-[80%] hidden h-5 w-5 rounded-full bg-black/15 sm:block" />
+  <div className="absolute right-[35%] top-[80%] h-6 w-6 rounded-full bg-black/15" />
 
-          <div className="absolute right-[10%] top-[45%] h-7 w-7 rounded-full bg-[#fd7e02]/20 sm:h-12 sm:w-12 sm:bg-[#fd7e02]/25" />
+  <div className="absolute right-[10%] top-[45%] h-12 w-12 rounded-full bg-[#fd7e02]/30" />
 
-        </div>
+</div>
+
 
         {/* Route Content */}
         <div className="relative z-10">

@@ -31,7 +31,7 @@ import AdminOrders from '../pages/Admin/AdminOrders'
 import AdminWholesaleCustomers from '../pages/Admin/AdminWholesaleCustomers'
 import AdminInventory from '../pages/Admin/AdminInventory'
 import AdminPayments from '../pages/Admin/AdminPayments'
-import AdminReports from '../pages/Admin/AdminReports'
+import AdminReports from '../pages/Admin/Reports/AdminReports'
 import AdminDeliveryReturns from '../pages/Admin/AdminDeliveryReturns'
 import AdminSupport from '../pages/Admin/Support/AdminSupport'
 import AdminSettings from '../pages/Admin/AdminSettings'
@@ -52,6 +52,8 @@ import TicketPortal from '../pages/Tickets/CustomerCare'
 import TrackOrder from '../pages/Cart/OrderTracking'
 import GlobalDeliveryPolicy from '../pages/Policy/GlobalPolicy'
 import AdminProtectedRoute from '../components/layout/AdminProtectedRoute'
+import CustomReports from '../pages/Admin/Reports/CustomReports'
+import GeneratedReportsPage from '../pages/Admin/Reports/GeneratedReports'
 
 
 export function AppRoutes() {
@@ -62,6 +64,17 @@ return (
 <Route element={<AppLayout />}>
 
 <Route path="/" element={<Home />} />
+
+<Route
+path="/whole-sale"
+element={<WholesaleAccess />}
+/>
+
+<Route
+path="/whole-sale-application"
+element={<WholesaleApplication />}
+/>
+
 
 <Route path="/products" element={<ProductsListPage />} />
 
@@ -95,18 +108,11 @@ element={<PreviewProductsDetails />}
 
 {/* WHOLESALE ACCESS - STANDALONE PAGES */}
 
-<Route
-path="/whole-sale"
-element={<WholesaleAccess />}
-/>
-
-<Route
-path="/whole-sale-application"
-element={<WholesaleApplication />}
-/>
 
 {/* WHOLESALE PORTAL - WHOLESALE LAYOUT ONLY */}
 <Route element={<WholeSaleProtectedRoute />}>
+
+
 
 <Route element={<WholesaleLayout />}>
 
@@ -156,6 +162,8 @@ element={<WholesaleCheckoutPage />}
 <Route element={<AdminProtectedRoute />}>
   <Route element={<AdminLayout />}>
 
+    <Route path="/generated-report" element={<GeneratedReportsPage />} />
+
     <Route path="/admin-dashboard" element={<AdminDashboard />} />
 
     <Route path="/admin-products" element={<AdminProducts />} />
@@ -182,7 +190,9 @@ element={<WholesaleCheckoutPage />}
 
     <Route path="/admin-payments" element={<AdminPayments />} />
 
-    <Route path="/admin-reports" element={<AdminReports />} />
+    {/* <Route path="/admin-reports" element={<AdminReports />} /> */}
+
+    <Route path="/admin-reports" element={<CustomReports />} />
 
     <Route
       path="/admin-delivery-returns"

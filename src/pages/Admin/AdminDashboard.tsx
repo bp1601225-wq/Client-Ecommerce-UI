@@ -9,11 +9,15 @@ import {
   AlertTriangle,
   RefreshCw,
   Clock,
+  TrendingUpDownIcon,
 } from "lucide-react";
 
 import type { DashboardData } from "../../GlobalTypes";
 import API from "../../components/configuration/API";
 import logo from "../../assets/logo.png";
+import { Link } from "react-router-dom";
+
+
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -55,6 +59,8 @@ export default function AdminDashboard() {
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+
 
   const FetchDashboard = async () => {
     try {
@@ -398,11 +404,17 @@ export default function AdminDashboard() {
       </div>
 
       {/* RECENT ORDERS */}
-      <div className="bg-white border border-neutral-200 rounded-lg p-3 mb-5">
+      <div className="bg-white border border-neutral-200 rounded-lg p-3 mb-5"
+      >
+
+
+
         <div className="flex justify-between items-center mb-3">
-          <div>
-            <h2 className="text-xs sm:text-sm font-bold text-neutral-900">
+          <div className="animate-pulse">
+            <h2 className="text-xs sm:text-sm font-bold text-green-700 flex items-center gap-2">
               Recent orders
+
+              <TrendingUpDownIcon color="green" />
             </h2>
             <p className="text-[10px] text-neutral-400 mt-0.5">
               Latest activity across your store

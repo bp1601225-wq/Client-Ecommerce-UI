@@ -189,6 +189,7 @@ const AdminInventoryList = () => {
   setSelectedRow(params.row);
   setIsModalOpen(true);
 }}
+showToolbar
             disableRowSelectionOnClick
             disableColumnMenu
             rowHeight={45}

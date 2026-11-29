@@ -106,7 +106,7 @@ const buttonStyle = {
 
 function Home() {
   return (
-    <div className="overflow-hidden bg-white text-[#171717]">
+    <div className="overflow-hidden  text-[#171717]">
 
       {/* HERO */}
   {/* HERO */}

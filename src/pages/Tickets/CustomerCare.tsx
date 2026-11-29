@@ -108,7 +108,7 @@ const TicketPortal = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F8F8] text-[#171717]">
+    <div className="min-h-screen  text-[#171717]">
 
       {/* Top Navigation */}
       <nav className="border-b border-gray-200 bg-white">

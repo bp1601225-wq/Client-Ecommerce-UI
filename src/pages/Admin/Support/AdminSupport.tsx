@@ -283,6 +283,7 @@ const AdminSupport = () => {
             rowHeight={48}
             columnHeaderHeight={43}
             pageSizeOptions={[5, 10, 25]}
+            showToolbar
             initialState={{
               pagination: {
                 paginationModel: {

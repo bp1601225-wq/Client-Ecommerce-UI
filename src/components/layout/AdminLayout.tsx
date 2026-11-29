@@ -1,55 +1,59 @@
 
+import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import AdminSidebar from '../../pages/Admin/Sidebar'
 import AdminHeader from '../../pages/Admin/Header'
+import { Menu, X } from 'lucide-react'
 
 function AdminLayout() {
-
-// const navigate = useNavigate()
-// const SignOut= () => {
-//   localStorage.clear()
-//   navigate("/login")
-// }
-
-
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden ">
+    <div className="flex h-screen flex-col overflow-hidden">
 
-      {/* Admin Header - Full Width */}
+      {/* Admin Header */}
       <AdminHeader />
 
       {/* Sidebar and Main Content */}
-      <div className="flex min-h-0 flex-1 overflow-hidden
-      bg-gradient-to-tr from-white via-white to-amber-50
-      ">
+      <div className="relative flex min-h-0 flex-1 overflow-hidden bg-gradient-to-tr from-white via-white to-amber-50">
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="fixed bottom-5 left-5 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-[#FD7E02] text-white shadow-lg md:hidden"
+          aria-label="Toggle admin menu"
+        >
+          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
+        {/* Mobile Overlay */}
+        {mobileOpen && (
+          <div
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 z-40 bg-black/40 md:hidden"
+          />
+        )}
 
         {/* Admin Sidebar */}
-        <AdminSidebar />
+        <div
+          className={`
+            fixed inset-y-0 left-0 z-50 transition-transform duration-300
+            md:relative md:translate-x-0
+            ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}
+          `}
+        >
+          <AdminSidebar
+            mobile
+            onClose={() => setMobileOpen(false)}
+          />
+        </div>
 
         {/* Main Content Area */}
         <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
 
-          {/* Admin Page Content */}
-          <main className="min-h-[70vh] flex-1 p-2 ">
+          <main className="min-h-[70vh] flex-1 p-2">
             <Outlet />
           </main>
-
-          {/* Admin Footer */}
-          {/* <footer className="border-t border-[#E2E8F0] bg-white py-6">
-            <div className="mx-auto max-w-7xl px-4">
-              <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
-                <p className="text-sm text-slate-500">
-                  © {new Date().getFullYear()} MachLuxe Admin. All rights reserved.
-                </p>
-
-                <div className="flex items-center gap-5 text-sm text-slate-500">
-                  <span>Administration Portal</span>
-                  <span className="text-[#FD7E02]">Secure Access</span>
-                </div>
-              </div>
-            </div>
-          </footer> */}
 
         </div>
       </div>

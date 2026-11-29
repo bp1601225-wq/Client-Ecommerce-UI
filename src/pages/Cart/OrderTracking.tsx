@@ -102,7 +102,7 @@ export default function TrackOrder() {
   const isCancelled = currentStatus === "CANCELLED";
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="min-h-screen ">
       {/* Welcome section */}
       <section className="relative overflow-hidden bg-[#111111] text-white">
         <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border border-amber-500/10" />

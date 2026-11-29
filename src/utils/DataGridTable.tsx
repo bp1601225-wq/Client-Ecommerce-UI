@@ -44,12 +44,12 @@ function DataTable({
              HEADER
           ========================= */
           "& .MuiDataGrid-columnHeaders": {
-            backgroundColor: "#14213D",
+            backgroundColor: "#0a0a0a",
             borderBottom: "1px solid #E2E8F0",
           },
 
           "& .MuiDataGrid-columnHeader": {
-            backgroundColor: "#14213D",
+            backgroundColor: "#000000",
             color: "#F8FAFC",
             fontSize: "10.5px",
             fontWeight: 700,

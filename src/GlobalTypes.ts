@@ -230,3 +230,56 @@ export type DashboardData = {
     } | null;
   }[];
 };
+
+export type GeneratedReportData = {
+  summary: {
+    totalOrders: number;
+    totalOrderValue: number | string;
+    totalRevenue: number | string;
+    totalProducts: number;
+  };
+
+  orders: {
+    byStatus: {
+      orderStatus: string;
+      _count: { id: number };
+    }[];
+
+    byType: {
+      type: string;
+      _count: { id: number };
+      _sum: { totalAmount: number | string | null };
+    }[];
+  };
+
+  payments: {
+    byStatus: {
+      paymentStatus: string;
+      _count: { id: number };
+      _sum: { amount: number | string | null };
+    }[];
+  };
+
+  products: {
+    bestSellers: {
+      id?: string;
+      name?: string;
+      sku?: string;
+      quantitySold: number;
+      salesAmount: number | string;
+    }[];
+  };
+
+  inventory: {
+    id: string;
+    quantity: number;
+    product: {
+      id: string;
+      name: string;
+      sku: string;
+      category: string;
+      retailPrice: number | string;
+      wholesalePrice: number | string;
+    };
+  }[];
+};

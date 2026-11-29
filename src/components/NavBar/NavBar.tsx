@@ -18,8 +18,8 @@ function NavBar() {
   const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
 
-  const visibleLinks = NavItems.slice(0, 6);
-  const moreLinks = NavItems.slice(6);
+  const visibleLinks = NavItems.slice(0, 4);
+  const moreLinks = NavItems.slice(4);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -49,7 +49,7 @@ function NavBar() {
       {/* Announcement Bar */}
       <div className="bg-black px-3 py-2 text-center">
         <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[10px] tracking-wide sm:text-xs">
-          <span className="font-bold tracking-wider text-[#fd7e02]">
+          {/* <span className="font-bold tracking-wider text-[#fd7e02]">
             SPECIAL OFFER
           </span>
 
@@ -57,7 +57,7 @@ function NavBar() {
 
           <span className="text-white/90">
             Free delivery on orders above GH₵500
-          </span>
+          </span> */}
         </p>
       </div>
 

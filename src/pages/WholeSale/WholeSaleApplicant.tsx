@@ -67,7 +67,7 @@ if (success){
       initial={{ opacity: 0 }} 
       animate={{ opacity: 1 }}
       transition={{ duration: 0.35 }}
-      className="min-h-screen bg-[#FAFAFA] px-3 py-5 sm:px-5 sm:py-7"
+      className="min-h-screen px-3 py-5 sm:px-5 sm:py-7"
     >
       <motion.div
         initial={{ opacity: 0, y: 15 }}
