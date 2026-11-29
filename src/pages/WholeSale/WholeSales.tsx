@@ -243,7 +243,7 @@ const {AccessWholeSaleAccount} = useWholeSaleStore()
                   type="email"
                 //   required
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => setEmail(e.currentTarget.value)}
                   placeholder="business@example.com"
                   className="w-full border border-gray-200 rounded-xl py-4 pl-12 pr-4 outline-none focus:border-[#fd7e02] focus:ring-2 focus:ring-[#fd7e02]/10 transition"
                 />

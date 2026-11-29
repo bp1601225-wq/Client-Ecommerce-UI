@@ -12,7 +12,6 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
-  ShieldAlert,
   Users2Icon,
   X,
 } from 'lucide-react'
@@ -76,7 +75,7 @@ interface AdminSidebarProps {
   onClose?: () => void
 }
 
-function AdminSidebar({ onLogout, mobile, onClose }: AdminSidebarProps) {
+function AdminSidebar({mobile, onClose }: AdminSidebarProps) {
   const [collapsed, setCollapsed] = useState(false)
 
   return (

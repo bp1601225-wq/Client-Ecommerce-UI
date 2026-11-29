@@ -236,7 +236,7 @@ export default function AdminLogin() {
                   type="email"
                   required
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => setEmail(e.currentTarget.value)}
                   placeholder="admin@machluxe.com"
                   className="w-full h-11 bg-gray-50 border border-gray-200 rounded-lg pl-10 pr-3 text-gray-800 text-xs outline-none transition-all placeholder:text-gray-400 focus:bg-white focus:border-[#fd7e02] focus:ring-2 focus:ring-orange-100"
                 />
@@ -259,7 +259,7 @@ export default function AdminLogin() {
                   type={showPassword ? 'text' : 'password'}
                   required
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => setPassword(e.currentTarget.value)}
                   placeholder="Enter your password"
                   className="w-full h-11 bg-gray-50 border border-gray-200 rounded-lg pl-10 pr-10 text-gray-800 text-xs outline-none transition-all placeholder:text-gray-400 focus:bg-white focus:border-[#fd7e02] focus:ring-2 focus:ring-orange-100"
                 />

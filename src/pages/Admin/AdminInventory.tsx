@@ -117,7 +117,7 @@ setIsLoadingProducts(false)
 
             <select className={inputStyle} defaultValue=""
             onChange={(e)=>{
-              setSelectedProductId(e.target.value)
+              setSelectedProductId(e.currentTarget.value)
             }}
             >
               
@@ -138,7 +138,7 @@ setIsLoadingProducts(false)
             <label className={labelStyle}>Quantity</label>
 
             <input
-            onChange={(e)=>setQuanity(Number(e.target.value))}
+            onChange={(e)=>setQuanity(Number(e.currentTarget.value))}
               type="number"
               min="0"
               placeholder="Enter available quantity"

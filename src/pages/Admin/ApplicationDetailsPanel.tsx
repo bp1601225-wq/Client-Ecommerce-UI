@@ -359,7 +359,7 @@ await ApproveWholeSale(ApprovalPayload)
                 maxRows={15}
                 size="small"
                 value={decisionMessage}
-                onChange={(e) => setDecisionMessage(e.target.value)}
+                onChange={(e) => setDecisionMessage(e.currentTarget.value)}
                 placeholder={
                   decision === "approve"
                     ? "Write approval message..."

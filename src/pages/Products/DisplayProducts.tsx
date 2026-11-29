@@ -6,7 +6,6 @@ ArrowRight,
 ShoppingBag,
 ShoppingBagIcon,
 Plus,
-Sparkles,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button } from '@mui/material'

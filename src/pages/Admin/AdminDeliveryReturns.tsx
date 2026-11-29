@@ -190,7 +190,7 @@ export default function AdminDeliveryReturns() {
                             rows={2}
                             value={formData[field.key]}
                             onChange={(e) =>
-                              updateField(field.key, e.target.value)
+                              updateField(field.key, e.currentTarget.value)
                             }
                             className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm text-gray-700 outline-none focus:border-amber-500"
                           />
