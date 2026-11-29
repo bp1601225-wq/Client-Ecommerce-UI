@@ -4,10 +4,8 @@ import { useNavigate } from 'react-router-dom'
 import {
   Bell,
   ChevronDown,
-  Menu,
-  Settings,
+  // Menu,
   LogOut,
-  UserRound,
 } from 'lucide-react'
 
 import { adminAuthClient } from '../../lib/auth-client'
@@ -56,7 +54,7 @@ function AdminHeader({ onMenuClick }: AdminHeaderProps) {
           onClick={onMenuClick}
           className="rounded-lg p-2 text-[#FD7E02] transition hover:bg-[#FD7E02]/10 hover:text-[#FFD700] lg:hidden"
         >
-          <Menu size={20} />
+          {/* <Menu size={20} /> */}
         </button>
 
         <div>
@@ -121,17 +119,9 @@ function AdminHeader({ onMenuClick }: AdminHeaderProps) {
               </div>
 
               <div className="p-1.5">
-                <button className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs text-[#FD7E02] transition hover:bg-[#FD7E02]/10 hover:text-[#FFD700]">
-                  <UserRound size={16} />
-                  My Profile
-                </button>
+              
 
-                <button className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs text-[#FD7E02] transition hover:bg-[#FD7E02]/10 hover:text-[#FFD700]">
-                  <Settings size={16} />
-                  Account Settings
-                </button>
-
-                <div className="my-1 border-t border-amber-900/40" />
+                <div className="my-1" />
 
                 <button
                   onClick={handleLogout}

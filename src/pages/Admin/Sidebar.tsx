@@ -10,8 +10,8 @@ import {
   Truck,
   Headset,
   Settings,
-  ChevronLeft,
-  ChevronRight,
+  // ChevronLeft,
+  // ChevronRight,
   Users2Icon,
   X,
 } from 'lucide-react'
@@ -76,7 +76,9 @@ interface AdminSidebarProps {
 }
 
 function AdminSidebar({mobile, onClose }: AdminSidebarProps) {
-  const [collapsed, setCollapsed] = useState(false)
+  // const [collapsed, setCollapsed] = useState(false)
+  const [collapsed] = useState(false)
+
 
   return (
     <aside
@@ -95,12 +97,12 @@ function AdminSidebar({mobile, onClose }: AdminSidebarProps) {
       </button>
 
       {/* Desktop Collapse Button */}
-      <button
+      {/* <button
         onClick={() => setCollapsed(!collapsed)}
         className="absolute -right-3 top-[88px] z-10 hidden h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition hover:border-[#FD7E02] hover:text-[#FD7E02] md:flex"
       >
         {collapsed ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
-      </button>
+      </button> */}
 
       {/* Navigation */}
       <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-7">
