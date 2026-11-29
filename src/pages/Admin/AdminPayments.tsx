@@ -12,21 +12,16 @@ function AdminPayments() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch payments
   const FetchPayments = async () => {
     try {
       setLoading(true);
       setError("");
 
       const response = await API.get("/machluxe-payments");
-
       setPayments(response.data.data || []);
     } catch (error: any) {
       console.error("PAYMENTS ERROR:", error);
-
-      setError(
-        error.response?.data?.message || "Unable to fetch payments"
-      );
+      setError(error.response?.data?.message || "Unable to fetch payments");
     } finally {
       setLoading(false);
     }
@@ -36,26 +31,21 @@ function AdminPayments() {
     FetchPayments();
   }, []);
 
-  // Format currency
-  const FormatAmount = (amount: string | number) => {
-    return new Intl.NumberFormat("en-GH", {
+  const FormatAmount = (amount: string | number) =>
+    new Intl.NumberFormat("en-GH", {
       style: "currency",
       currency: "GHS",
     }).format(Number(amount));
-  };
 
-  // Format date
-  const FormatDate = (date: string) => {
-    return new Date(date).toLocaleDateString("en-GH", {
+  const FormatDate = (date: string) =>
+    new Date(date).toLocaleDateString("en-GH", {
       day: "2-digit",
       month: "short",
       year: "numeric",
     });
-  };
 
-  // Payment status styling
   const PaymentStatus = (status: string) => {
-    const styles: Record<string, string> = {
+    const styles: Record<string, any> = {
       PAID: "success",
       PENDING: "warning",
       FAILED: "error",
@@ -65,7 +55,7 @@ function AdminPayments() {
     return (
       <Chip
         label={status}
-        color={styles[status] as any || "default"}
+        color={styles[status] || "default"}
         size="small"
         sx={{
           fontSize: "11px",
@@ -76,15 +66,13 @@ function AdminPayments() {
     );
   };
 
-  // Table columns
   const columns: GridColDef[] = [
     {
       field: "paymentReference",
       headerName: "Payment Ref.",
       flex: 1,
       minWidth: 140,
-      valueGetter: (_value, row) =>
-        row.paymentReference || "N/A",
+      valueGetter: (_value, row) => row.paymentReference || "N/A",
     },
     {
       field: "orderNumber",
@@ -126,8 +114,7 @@ function AdminPayments() {
       headerName: "Payment Status",
       flex: 1,
       minWidth: 140,
-      renderCell: (params) =>
-        PaymentStatus(params.value),
+      renderCell: (params) => PaymentStatus(params.value),
     },
     {
       field: "orderStatus",
@@ -142,12 +129,10 @@ function AdminPayments() {
       headerName: "Date",
       flex: 1,
       minWidth: 130,
-      valueFormatter: (value) =>
-        FormatDate(value),
+      valueFormatter: (value) => FormatDate(value),
     },
   ];
 
-  // Prepare rows for DataTable
   const rows = payments.map((payment) => ({
     id: payment.id,
     paymentReference: payment.paymentReference,
@@ -161,66 +146,71 @@ function AdminPayments() {
     createdAt: payment.createdAt,
   }));
 
-  return (
-    <div className="w-full space-y-5">
+  const summary = [
+    {
+      title: "Total Payments",
+      value: payments.length,
+      color: "border-blue-500",
+      text: "text-blue-600",
+    },
+    {
+      title: "Successful Payments",
+      value: payments.filter((p) => p.paymentStatus === "PAID").length,
+      color: "border-emerald-500",
+      text: "text-emerald-600",
+    },
+    {
+      title: "Pending Payments",
+      value: payments.filter((p) => p.paymentStatus === "PENDING").length,
+      color: "border-amber-500",
+      text: "text-amber-600",
+    },
+  ];
 
-      {/* Header */}
+  return (
+    <div className="w-full space-y-6 p-2">
+
+      {/* HEADER */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-bold text-gray-900">
+          <h2 className="text-lg font-semibold tracking-tight text-slate-900">
             Payments
           </h2>
-          <p className="text-xs text-gray-500">
-            View and manage customer payments
+          <p className="text-xs text-slate-500 mt-1">
+            View and monitor customer payment transactions
           </p>
         </div>
 
         <button
           onClick={FetchPayments}
           disabled={loading}
-          className="rounded-md bg-[#14213D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-50"
+          className="rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-700 disabled:opacity-50"
         >
           Refresh
         </button>
       </div>
 
-      {/* Summary */}
+      {/* SUMMARY */}
       {!loading && !error && (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div className="rounded-lg border border-gray-200 bg-white p-4">
-            <p className="text-xs text-gray-500">
-              Total Payments
-            </p>
-            <h3 className="mt-1 text-xl font-bold text-gray-900">
-              {payments.length}
-            </h3>
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {summary.map((item) => (
+            <div
+              key={item.title}
+              className={`rounded-xl border-l-2 ${item.color} bg-white p-5`}
+            >
+              <p className="text-xs font-medium text-slate-500">
+                {item.title}
+              </p>
 
-          <div className="rounded-lg border border-gray-200 bg-white p-4">
-            <p className="text-xs text-gray-500">
-              Successful Payments
-            </p>
-            <h3 className="mt-1 text-xl font-bold text-green-600">
-              {payments.filter(
-                (payment) => payment.paymentStatus === "PAID"
-              ).length}
-            </h3>
-          </div>
-
-          <div className="rounded-lg border border-gray-200 bg-white p-4">
-            <p className="text-xs text-gray-500">
-              Pending Payments
-            </p>
-            <h3 className="mt-1 text-xl font-bold text-amber-600">
-              {payments.filter(
-                (payment) => payment.paymentStatus === "PENDING"
-              ).length}
-            </h3>
-          </div>
+              <h3 className={`mt-2 text-2xl font-semibold tracking-tight ${item.text}`}>
+                {item.value}
+              </h3>
+            </div>
+          ))}
         </div>
       )}
 
-      {/* Loading */}
+      {/* CONTENT */}
       {loading ? (
         <div className="flex min-h-[300px] flex-col items-center justify-center gap-3">
           <img
@@ -228,28 +218,28 @@ function AdminPayments() {
             alt="MachLuxe"
             className="h-14 w-14 animate-pulse object-contain"
           />
-          <p className="text-xs font-medium text-gray-500">
+          <p className="text-xs font-medium text-slate-500">
             Loading payments...
           </p>
         </div>
       ) : error ? (
-        <div className="rounded-lg border border-red-100 bg-red-50 p-5 text-center">
-          <p className="text-sm font-medium text-red-600">
-            {error}
-          </p>
+        <div className="rounded-xl border-l-2 border-red-500 bg-white p-5">
+          <p className="text-sm font-medium text-red-600">{error}</p>
+
           <button
             onClick={FetchPayments}
-            className="mt-3 text-xs font-semibold text-red-700 underline"
+            className="mt-3 text-xs font-semibold text-red-700 hover:underline"
           >
             Try again
           </button>
         </div>
       ) : (
-        <div className="rounded-lg border border-gray-100 bg-white p-3">
+        <div className="bg-white rounded-xl overflow-hidden">
           <DataTable
             rows={rows}
             columns={columns}
             loading={loading}
+            
           />
         </div>
       )}

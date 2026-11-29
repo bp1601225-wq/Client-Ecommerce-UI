@@ -16,6 +16,7 @@ import type { DashboardData } from "../../GlobalTypes";
 import API from "../../components/configuration/API";
 import logo from "../../assets/logo.png";
 import { Link } from "react-router-dom";
+import { Button } from "@mui/material";
 
 
 
@@ -198,374 +199,408 @@ export default function AdminDashboard() {
 
   const maxOrders = Math.max(retailOrders, wholesaleOrders, 1);
 
-  return (
-    <div className="min-h-screen  p-3 sm:p-4">
+  
+return (
+  <div className="min-h-screen p-3 sm:p-5 lg:p-6 space-y-6">
 
-      {/* HEADER */}
-      <div className="flex flex-wrap justify-between items-center gap-3 mb-5">
-        <div>
-          <div className="flex items-center gap-2">
-            <img
-              src={logo}
-              alt="MachLuxe"
-              className="w-16 h-8 object-contain"
-            />
+    {/* HEADER */}
+ 
+<div className="relative flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-xl bg-gradient-to-r from-neutral-950 via-neutral-900 to-amber-900 px-5 py-4">
+  <div>
+    <div className="flex items-center gap-3">
+      <img
+        src={logo}
+        alt="MachLuxe"
+        className="h-8 w-16 object-contain"
+      />
 
-            <div className="h-6 w-px bg-neutral-300" />
+      <div className="h-6 w-px bg-white/20" />
 
-            <h1 className="text-sm sm:text-base font-bold text-neutral-900">
-              Admin Overview
-            </h1>
-          </div>
+      <h1 className="text-base font-semibold tracking-tight text-white">
+        Admin Overview
+      </h1>
+    </div>
 
-          <p className="text-[11px] text-neutral-500 mt-1.5">
-            Welcome back. Here's your store summary.
-          </p>
-        </div>
+    <p className="mt-1.5 text-xs text-white/60">
+      Welcome back. Here's your store summary.
+    </p>
+  </div>
 
-        <button
-          onClick={FetchDashboard}
-          className="flex items-center gap-1.5 border border-neutral-200 bg-white px-3 py-2 rounded-md text-[11px] font-semibold text-neutral-700 hover:bg-neutral-100"
-        >
-          <RefreshCw size={13} />
-          Refresh
-        </button>
-      </div>
 
-      {/* OVERVIEW */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-2.5 mb-5">
-        {overviewCards.map((item) => {
-          const Icon = item.icon;
+<Button
+  onClick={FetchDashboard}
+  variant="contained"
+  sx={{
+    color:"white",
+    textTransform:"none",
+    gap:"2px",
+    backgroundColor:"transparent",
+    border:"1px solid white"
 
-          return (
-            <div
-              key={item.title}
-              className="bg-white border border-neutral-200 rounded-lg p-3 sm:p-3.5"
-            >
-              <div className="flex justify-between items-center gap-1">
-                <p className="text-[10px] sm:text-xs text-neutral-500 font-medium">
-                  {item.title}
-                </p>
+  }}
 
-                <div className={`p-1.5 rounded-md ${item.color}`}>
-                  <Icon size={15} />
-                </div>
-              </div>
+>
+  <RefreshCw size={12} />
+  Refresh
+</Button>
+</div>
 
-              <h2 className="text-base sm:text-xl font-extrabold text-neutral-900 mt-2 break-words">
-                {item.value}
-              </h2>
 
-              <p className="text-[9px] sm:text-[10px] text-neutral-400 mt-1">
-                {item.description}
+    {/* OVERVIEW */}
+    <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+      {overviewCards.map((item) => {
+        const Icon = item.icon;
+
+        return (
+          <div
+            key={item.title}
+            className="bg-white border-l-2 border-blue-500 rounded-xl p-4 sm:p-5"
+          >
+            <div className="flex justify-between items-center gap-2">
+              <p className="text-xs font-medium text-slate-500">
+                {item.title}
               </p>
-            </div>
-          );
-        })}
-      </div>
 
-      {/* NEEDS ATTENTION */}
-      <div className="flex items-center justify-between mb-2.5">
-        <h2 className="text-xs sm:text-sm font-bold text-neutral-900">
+              <div className={`p-2 rounded-lg ${item.color}`}>
+                <Icon size={17} />
+              </div>
+            </div>
+
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 mt-4 break-words">
+              {item.value}
+            </h2>
+
+            <p className="text-[11px] text-slate-400 mt-1.5">
+              {item.description}
+            </p>
+          </div>
+        );
+      })}
+    </div>
+
+    {/* NEEDS ATTENTION */}
+    <div>
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="text-sm font-semibold text-slate-900">
           Needs attention
         </h2>
-        <span className="text-[10px] text-neutral-400">Action required</span>
+
+        <span className="text-[11px] text-slate-400">
+          Action required
+        </span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {attentionCards.map((item) => {
           const Icon = item.icon;
 
           return (
             <div
               key={item.title}
-              className="bg-white border border-neutral-200 rounded-lg p-3"
+              className="bg-white border-l-2 border-amber-500 rounded-xl p-4"
             >
-              <div className="flex justify-between items-center">
+              <div className="flex justify-between items-center gap-2">
                 <div>
-                  <h3 className="text-[11px] sm:text-xs font-semibold">
+                  <h3 className="text-xs font-semibold text-slate-800">
                     {item.title}
                   </h3>
-                  <p className="text-[10px] text-neutral-400 mt-0.5">
+
+                  <p className="text-[11px] text-slate-400 mt-1">
                     {item.subtitle}
                   </p>
                 </div>
 
-                <div className={`p-1.5 rounded-md ${item.color}`}>
-                  <Icon size={15} />
+                <div className={`p-2 rounded-lg ${item.color}`}>
+                  <Icon size={17} />
                 </div>
               </div>
 
-              <h2 className="text-xl font-extrabold text-neutral-900 mt-2">
+              <h2 className="text-2xl font-semibold tracking-tight text-slate-900 mt-4">
                 {item.value}
               </h2>
             </div>
           );
         })}
       </div>
+    </div>
 
-      {/* CHART AND PRODUCTS */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 mb-5">
+    {/* ORDER BREAKDOWN & RECENT PRODUCTS */}
+    <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
 
-        {/* ORDER BREAKDOWN */}
-        <div className="bg-white border border-neutral-200 rounded-lg p-3.5">
-          <h2 className="text-xs sm:text-sm font-bold text-neutral-900">
+      {/* ORDER BREAKDOWN */}
+      <div className="bg-white rounded-xl p-5">
+        <div className="mb-6">
+          <h2 className="text-sm font-semibold text-slate-900">
             Order breakdown
           </h2>
 
-          <p className="text-[10px] text-neutral-400 mt-0.5">
+          <p className="text-xs text-slate-400 mt-1">
             Retail and wholesale orders
           </p>
-
-          <div className="mt-5 space-y-5">
-            {[
-              { label: "Retail", value: retailOrders, color: "bg-amber-500" },
-              { label: "Wholesale", value: wholesaleOrders, color: "bg-neutral-800" },
-            ].map((item) => (
-              <div key={item.label}>
-                <div className="flex justify-between text-[11px] mb-1.5">
-                  <span className="font-medium text-neutral-700">
-                    {item.label}
-                  </span>
-                  <span className="font-bold text-neutral-900">
-                    {item.value} orders
-                  </span>
-                </div>
-
-                <div className="w-full h-2 bg-neutral-100 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full ${item.color} rounded-full transition-all`}
-                    style={{
-                      width: `${(item.value / maxOrders) * 100}%`,
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
 
-        {/* RECENT PRODUCTS */}
-        <div className="bg-white border border-neutral-200 rounded-lg p-3.5">
-          <h2 className="text-xs sm:text-sm font-bold text-neutral-900">
+        <div className="space-y-6">
+          {[
+            { label: "Retail", value: retailOrders, color: "bg-orange-500" },
+            { label: "Wholesale", value: wholesaleOrders, color: "bg-blue-600" },
+          ].map((item) => (
+            <div key={item.label}>
+              <div className="flex justify-between text-xs mb-2">
+                <span className="font-medium text-slate-600">
+                  {item.label}
+                </span>
+
+                <span className="font-semibold text-slate-900">
+                  {item.value} orders
+                </span>
+              </div>
+
+              <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div
+                  className={`h-full ${item.color} rounded-full transition-all`}
+                  style={{
+                    width: `${maxOrders > 0 ? (item.value / maxOrders) * 100 : 0}%`,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* RECENT PRODUCTS */}
+      <div className="bg-white rounded-xl p-5">
+        <div className="mb-5">
+          <h2 className="text-sm font-semibold text-slate-900">
             Recently added products
           </h2>
 
-          <p className="text-[10px] text-neutral-400 mt-0.5 mb-3">
+          <p className="text-xs text-slate-400 mt-1">
             Latest products in your catalogue
           </p>
-
-          <div className="space-y-3">
-            {dashboard.RecentProducts.map((product) => (
-              <div
-                key={product.sku}
-                className="flex items-center gap-2.5"
-              >
-                <div className="w-10 h-10 bg-neutral-100 rounded-md overflow-hidden shrink-0">
-                  {product.images[0]?.imageUrl ? (
-                    <img
-                               src={`${API_URL}${product.images[0].imageUrl}`}
-
-                      alt={product.name}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <Package className="m-2.5 text-neutral-400" size={17} />
-                  )}
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  <p className="font-semibold text-[11px] truncate text-neutral-800">
-                    {product.name}
-                  </p>
-                  <p className="text-[9px] text-neutral-400 mt-0.5">
-                    {product.sku} · {product.category}
-                  </p>
-                </div>
-
-                <div className="text-right">
-                  <p className="text-[11px] font-bold text-neutral-900">
-                    {formatMoney(product.retailPrice)}
-                  </p>
-                  <p className="text-[9px] text-neutral-400 mt-0.5">
-                    Stock: {product.inventory?.quantity ?? 0}
-                  </p>
-                </div>
-              </div>
-            ))}
-
-            {dashboard.RecentProducts.length === 0 && (
-              <p className="text-xs text-neutral-400 py-3">
-                No products available yet.
-              </p>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* RECENT ORDERS */}
-      <div className="bg-white border border-neutral-200 rounded-lg p-3 mb-5"
-      >
-
-
-
-        <div className="flex justify-between items-center mb-3">
-          <div className="animate-pulse">
-            <h2 className="text-xs sm:text-sm font-bold text-green-700 flex items-center gap-2">
-              Recent orders
-
-              <TrendingUpDownIcon color="green" />
-            </h2>
-            <p className="text-[10px] text-neutral-400 mt-0.5">
-              Latest activity across your store
-            </p>
-          </div>
-
-          <Clock size={16} className="text-amber-600" />
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[650px] text-left">
-            <thead>
-              <tr className="bg-neutral-50 text-neutral-500 text-[10px]">
-                {[
-                  "Order",
-                  "Customer",
-                  "Order type",
-                  "Amount",
-                  "Payment",
-                  "Status",
-                ].map((heading) => (
-                  <th key={heading} className="p-2.5 font-semibold">
-                    {heading}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-
-            <tbody>
-              {dashboard.RecentOrders.map((order) => (
-                <tr
-                  key={order.id}
-                  className="border-b border-neutral-100 hover:bg-neutral-50"
-                >
-                  <td className="p-2.5">
-                    <p className="font-semibold text-[10px] text-neutral-800">
-                      {order.orderNumber}
-                    </p>
-                    <p className="text-[9px] text-neutral-400 mt-0.5">
-                      {formatDate(order.createdAt)}
-                    </p>
-                  </td>
-
-                  <td className="p-2.5">
-                    <p className="font-medium text-[10px]">
-                      {order.customerName}
-                    </p>
-                    <p className="text-[9px] text-neutral-400">
-                      {order.customerPhone}
-                    </p>
-                  </td>
-
-                  <td className="p-2.5">
-                    <span className="bg-neutral-100 text-neutral-700 text-[9px] px-2 py-1 rounded font-semibold">
-                      {order.type}
-                    </span>
-                  </td>
-
-                  <td className="p-2.5 text-[10px] font-bold">
-                    {formatMoney(order.totalAmount)}
-                  </td>
-
-                  <td className="p-2.5">
-                    <span className={`text-[9px] px-2 py-1 rounded font-semibold whitespace-nowrap ${statusStyle(order.paymentStatus)}`}>
-                      {order.paymentStatus}
-                    </span>
-                  </td>
-
-                  <td className="p-2.5">
-                    <span className={`text-[9px] px-2 py-1 rounded font-semibold whitespace-nowrap ${statusStyle(order.orderStatus)}`}>
-                      {order.orderStatus}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-
-              {dashboard.RecentOrders.length === 0 && (
-                <tr>
-                  <td
-                    colSpan={6}
-                    className="text-center p-6 text-xs text-neutral-400"
-                  >
-                    No orders have been placed yet.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* LOW STOCK */}
-      <div className="bg-white border border-neutral-200 rounded-lg p-3.5">
-        <div className="flex items-center gap-2 mb-3">
-          <AlertTriangle size={15} className="text-amber-600" />
-
-          <h2 className="text-xs sm:text-sm font-bold text-neutral-900">
-            Low-stock products
-          </h2>
-
-          <span className="bg-amber-100 text-amber-700 text-[9px] px-2 py-0.5 rounded-full font-bold">
-            {dashboard.LowStockProducts.length}
-          </span>
-        </div>
-
-        <div className="space-y-3">
-          {dashboard.LowStockProducts.map((product) => (
+        <div className="space-y-4">
+          {dashboard.RecentProducts.map((product) => (
             <div
               key={product.sku}
-              className="flex items-center gap-2.5"
+              className="flex items-center gap-3"
             >
-              <div className="w-9 h-9 bg-neutral-100 rounded-md overflow-hidden shrink-0">
+              <div className="w-11 h-11 bg-slate-50 rounded-lg overflow-hidden shrink-0">
                 {product.images[0]?.imageUrl ? (
                   <img
-                src={`${API_URL}${product.images[0].imageUrl}`}
-
+                    src={`${API_URL}${product.images[0].imageUrl}`}
                     alt={product.name}
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <Package className="m-2 text-neutral-400" size={17} />
+                  <Package className="m-3 text-slate-400" size={17} />
                 )}
               </div>
 
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-[11px] truncate text-neutral-800">
+                <p className="font-semibold text-xs truncate text-slate-800">
                   {product.name}
                 </p>
-                <p className="text-[9px] text-neutral-400">
-                  {product.sku}
+
+                <p className="text-[10px] text-slate-400 mt-1">
+                  {product.sku} · {product.category}
                 </p>
               </div>
 
-              <div className="text-right">
-                <p className="text-[11px] font-bold text-amber-700">
-                  {product.inventory?.quantity ?? 0} left
+              <div className="text-right shrink-0">
+                <p className="text-xs font-semibold text-slate-900">
+                  {formatMoney(product.retailPrice)}
                 </p>
-                <p className="text-[9px] text-neutral-400">
-                  {product.category}
+
+                <p className="text-[10px] text-slate-400 mt-1">
+                  Stock: {product.inventory?.quantity ?? 0}
                 </p>
               </div>
             </div>
           ))}
 
-          {dashboard.LowStockProducts.length === 0 && (
-            <p className="text-[11px] text-green-700 bg-green-50 p-2.5 rounded-md">
-              All products are above the low-stock threshold.
+          {dashboard.RecentProducts.length === 0 && (
+            <p className="text-xs text-slate-400 py-4">
+              No products available yet.
             </p>
           )}
         </div>
       </div>
     </div>
-  );
+
+    {/* RECENT ORDERS */}
+    <div className="bg-white rounded-xl overflow-hidden">
+      <div className="flex justify-between items-center p-5">
+        <div>
+          <h2 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+            Recent orders
+            <TrendingUpDownIcon color="#059669" size={16} />
+          </h2>
+
+          <p className="text-xs text-slate-400 mt-1">
+            Latest activity across your store
+          </p>
+        </div>
+
+        <Clock size={17} className="text-slate-400" />
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[650px] text-left">
+          <thead>
+            <tr className="bg-slate-50/80 text-slate-500 text-[11px]">
+              {[
+                "Order",
+                "Customer",
+                "Order type",
+                "Amount",
+                "Payment",
+                "Status",
+              ].map((heading) => (
+                <th key={heading} className="px-5 py-3 font-semibold">
+                  {heading}
+                </th>
+              ))}
+            </tr>
+          </thead>
+
+          <tbody>
+            {dashboard.RecentOrders.map((order) => (
+              <tr
+                key={order.id}
+                className="border-b border-slate-100 last:border-0 hover:bg-slate-50/60 transition-colors"
+              >
+                <td className="px-5 py-4">
+                  <p className="font-semibold text-xs text-slate-800">
+                    {order.orderNumber}
+                  </p>
+
+                  <p className="text-[10px] text-slate-400 mt-1">
+                    {formatDate(order.createdAt)}
+                  </p>
+                </td>
+
+                <td className="px-5 py-4">
+                  <p className="font-medium text-xs text-slate-800">
+                    {order.customerName}
+                  </p>
+
+                  <p className="text-[10px] text-slate-400 mt-1">
+                    {order.customerPhone}
+                  </p>
+                </td>
+
+                <td className="px-5 py-4">
+                  <span className="bg-slate-100 text-slate-600 text-[10px] px-2.5 py-1 rounded-md font-semibold">
+                    {order.type}
+                  </span>
+                </td>
+
+                <td className="px-5 py-4 text-xs font-semibold text-slate-900">
+                  {formatMoney(order.totalAmount)}
+                </td>
+
+                <td className="px-5 py-4">
+                  <span className={`text-[10px] px-2.5 py-1 rounded-md font-semibold whitespace-nowrap ${statusStyle(order.paymentStatus)}`}>
+                    {order.paymentStatus}
+                  </span>
+                </td>
+
+                <td className="px-5 py-4">
+                  <span className={`text-[10px] px-2.5 py-1 rounded-md font-semibold whitespace-nowrap ${statusStyle(order.orderStatus)}`}>
+                    {order.orderStatus}
+                  </span>
+                </td>
+              </tr>
+            ))}
+
+            {dashboard.RecentOrders.length === 0 && (
+              <tr>
+                <td
+                  colSpan={6}
+                  className="text-center p-8 text-xs text-slate-400"
+                >
+                  No orders have been placed yet.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {/* LOW STOCK */}
+    <div className="bg-white rounded-xl p-5">
+      <div className="flex items-center gap-3 mb-5">
+        <div className="p-2 rounded-lg bg-amber-50">
+          <AlertTriangle size={17} className="text-amber-600" />
+        </div>
+
+        <div>
+          <h2 className="text-sm font-semibold text-slate-900">
+            Low-stock products
+          </h2>
+
+          <p className="text-xs text-slate-400 mt-0.5">
+            Products that need restocking
+          </p>
+        </div>
+
+        <span className="ml-auto bg-amber-50 text-amber-700 text-xs px-2.5 py-1 rounded-md font-semibold">
+          {dashboard.LowStockProducts.length}
+        </span>
+      </div>
+
+      <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        {dashboard.LowStockProducts.map((product) => (
+          <div
+            key={product.sku}
+            className="flex items-center gap-3 p-3 rounded-lg bg-slate-50/70"
+          >
+            <div className="w-10 h-10 bg-white rounded-lg overflow-hidden shrink-0">
+              {product.images[0]?.imageUrl ? (
+                <img
+                  src={`${API_URL}${product.images[0].imageUrl}`}
+                  alt={product.name}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <Package className="m-2.5 text-slate-400" size={17} />
+              )}
+            </div>
+
+            <div className="flex-1 min-w-0">
+              <p className="font-semibold text-xs truncate text-slate-800">
+                {product.name}
+              </p>
+
+              <p className="text-[10px] text-slate-400 mt-1">
+                {product.sku}
+              </p>
+            </div>
+
+            <div className="text-right shrink-0">
+              <p className="text-xs font-semibold text-amber-700">
+                {product.inventory?.quantity ?? 0} left
+              </p>
+
+              <p className="text-[10px] text-slate-400 mt-1">
+                {product.category}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {dashboard.LowStockProducts.length === 0 && (
+        <p className="text-xs text-emerald-700 bg-emerald-50 p-3 rounded-lg">
+          All products are above the low-stock threshold.
+        </p>
+      )}
+    </div>
+
+  </div>
+);
+
 }

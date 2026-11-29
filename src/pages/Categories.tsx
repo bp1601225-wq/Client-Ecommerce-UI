@@ -19,7 +19,7 @@ export const categories = [
 
 function CategoriesPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen ">
 
       {/* Hero */}
       <section className="mx-auto max-w-7xl px-5 pb-12 pt-16 md:px-10 md:pb-16 md:pt-24">
@@ -112,7 +112,7 @@ function CategoriesPage() {
       </section>
 
       {/* Bottom Collection Message */}
-      <section className="border-t border-slate-200 bg-[#fafafa]">
+      <section className="border-t border-slate-200">
         <div className="mx-auto max-w-4xl px-5 py-16 text-center md:py-20">
           <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#fd7e02]">
             A little something for you

@@ -51,7 +51,7 @@ export default function GlobalDeliveryPolicy() {
   }
 
   return (
-    <main className="bg-[#F8FAFC]">
+    <main className="]">
       {/* WELCOME HERO */}
       <section className="relative overflow-hidden bg-black">
         <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border-[45px] border-white/[0.04]" />
@@ -210,7 +210,7 @@ export default function GlobalDeliveryPolicy() {
       </section>
 
       {/* RETURNS SECTION */}
-      <section className="border-y border-gray-100 bg-white">
+      <section className="border-y border-gray-100 ">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="mb-9 max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FD7E02]">

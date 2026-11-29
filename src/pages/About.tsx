@@ -38,7 +38,7 @@ function AboutPage() {
     <main className="">
 
       {/* Hero */}
-      <section className="bg-[#fafafa]">
+      <section className="">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-2">
 
           <motion.div

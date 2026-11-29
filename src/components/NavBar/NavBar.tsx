@@ -18,8 +18,8 @@ function NavBar() {
   const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
 
-  const visibleLinks = NavItems.slice(0, 4);
-  const moreLinks = NavItems.slice(4);
+  const visibleLinks = NavItems.slice(0, 5);
+  const moreLinks = NavItems.slice(6);
 
   useEffect(() => {
     setMenuOpen(false);
