@@ -1,6 +1,7 @@
 
-import { Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import NavBar from "../NavBar/NavBar";
+import { ArrowRight, TrendingDown } from "lucide-react";
 
 function AppLayout() {
   return (
@@ -52,13 +53,29 @@ function AppLayout() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-gray-200 bg-white/95 py-5 backdrop-blur-sm sm:py-6">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-xs text-slate-500 sm:text-sm">
-            © {new Date().getFullYear()} MachLuxe. All rights reserved.
-          </p>
-        </div>
-      </footer>
+<footer className="relative border-t border-black/[0.06] bg-white">
+  <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-7 sm:flex-row lg:px-10">
+
+    <p className="text-[12px] tracking-wide text-neutral-400">
+      © {new Date().getFullYear()} <span className="font-semibold text-neutral-800">MachLuxe</span>.
+      All rights reserved.
+    </p>
+
+    <Link
+      to="/login"
+      className="group inline-flex items-center gap-2 text-[11px] font-medium tracking-wide text-neutral-400 transition-colors duration-300 hover:text-[#fd7e02]"
+    >
+      Admin
+      <TrendingDown
+        size={13}
+        className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+      />
+    </Link>
+
+  </div>
+</footer>
+```
+
 
     </div>
   );

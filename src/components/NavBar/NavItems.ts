@@ -1,7 +1,7 @@
 
 export const NavItems = [
   { name: 'Home', path: '/' },
-  { name: 'View Store', path: '/login' },
+  // { name: 'View Store', path: '/login' },
   { name: 'Categories', path: '/categories' },
   { name: 'Shop', path: '/products' },
   { name: 'whole sale', path: '/whole-sale' },
