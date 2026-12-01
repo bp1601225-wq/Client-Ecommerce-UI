@@ -14,10 +14,12 @@ import {
   ArrowRight,
   ShoppingBag,
   AlertCircle,
+  LockKeyhole,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useOrderStore } from "../../components/ZustandShare/OrdersZuts";
 import { type OrderType } from "../../components/ZustandShare/OrdersZuts";
+import { handleAxiosError } from "../../components/configuration/API";
 
 
 
@@ -72,34 +74,48 @@ export default function TrackOrder() {
     formState: { errors },
   } = useForm<TrackingFormType>();
 
-  const onSubmit = async (data: TrackingFormType) => {
-    try {
-      setLoading(true);
-      setTrackedOrder(null);
+  const [isRateLimited, setIsRateLimited] = useState(false);
+const [cooldown, setCooldown] = useState(0);
 
-      const result = await TrackOrder(
-        data.orderNumber.trim(),
-        data.customerPhone.trim()
-      );
+const onSubmit = async (data: TrackingFormType) => {
+  if (isRateLimited || loading) return;
 
-      if (!result) {
-        toast.error("Order not found. Check your order number and phone number.");
-        return;
-      }
+  try {
+    setLoading(true);
+    setTrackedOrder(null);
 
-      setTrackedOrder(result);
-      toast.success("Your order details have been retrieved.");
-    } catch (error) {
-      console.error("Order tracking error:", error);
-      toast.error("Unable to track your order. Please try again.");
-    } finally {
-      setLoading(false);
+    const result = await TrackOrder(
+      data.orderNumber.trim(),
+      data.customerPhone.trim()
+    );
+
+    setTrackedOrder(result);
+
+  } catch (error: any) {
+    console.error("Order tracking error:", error);
+
+    if (error.response?.status === 429) {
+      setIsRateLimited(true);
+      setCooldown(15 * 60);
+
+      handleAxiosError(error)
+      return;
     }
-  };
 
+    toast.error(
+      "Unable to track your order. Please try again."
+    );
+
+  } finally {
+    setLoading(false);
+  }
+};
   const currentStatus = trackedOrder?.orderStatus?.toUpperCase() || "PENDING";
   const currentIndex = statusOrder.indexOf(currentStatus);
   const isCancelled = currentStatus === "CANCELLED";
+
+
+
 
   return (
     <div className="min-h-screen ">
@@ -199,23 +215,27 @@ export default function TrackOrder() {
                   </p>
                 )}
               </div>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#111111] px-5 py-4 text-sm font-bold text-amber-400 transition hover:bg-amber-500 hover:text-black disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {loading ? (
-                  <>
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-amber-400 border-t-transparent" />
-                    Checking order...
-                  </>
-                ) : (
-                  <>
-                    Track My Order <ArrowRight size={17} />
-                  </>
-                )}
-              </button>
+<button
+  type="submit"
+  disabled={loading || isRateLimited}
+  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#111111] px-5 py-4 text-sm font-bold text-amber-400 transition hover:bg-amber-500 hover:text-black disabled:cursor-not-allowed disabled:opacity-60"
+>
+  {loading ? (
+    <>
+      <span className="h-4 w-4 animate-spin rounded-full border-2 border-amber-400 border-t-transparent" />
+      Checking order...
+    </>
+  ) : isRateLimited ? (
+    <>
+      <LockKeyhole size={17} />
+      Temporarily Locked ({Math.floor(cooldown / 60)}:{String(cooldown % 60).padStart(2, "0")})
+    </>
+  ) : (
+    <>
+      Track My Order <ArrowRight size={17} />
+    </>
+  )}
+</button>
             </form>
 
             <div className="mt-6 flex gap-3 rounded-xl bg-amber-50 p-4">

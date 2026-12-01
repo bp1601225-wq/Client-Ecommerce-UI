@@ -1,7 +1,7 @@
 
 import { Link, Outlet } from "react-router-dom";
 import NavBar from "../NavBar/NavBar";
-import { ArrowRight, TrendingDown } from "lucide-react";
+import {TrendingDown } from "lucide-react";
 
 function AppLayout() {
   return (
